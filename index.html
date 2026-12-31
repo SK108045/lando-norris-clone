@@ -1761,51 +1761,6 @@ fill="currentColor"/>
     letter-spacing: -0.01em;
     color: rgba(221, 225, 210, 0.88);
   }
-  .jw-proj-points {
-    margin: 2px 0 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    gap: 8px;
-  }
-  .jw-proj-points li {
-    position: relative;
-    padding-left: 16px;
-    font-family: "Mona Sans Variable", sans-serif;
-    font-variation-settings: "wght" 500, "wdth" 98;
-    font-size: 0.98rem;
-    line-height: 1.48;
-    color: rgba(243, 245, 238, 0.9);
-  }
-  .jw-proj-points li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 8px;
-    width: 6px;
-    height: 6px;
-    border-radius: 1px;
-    transform: rotate(45deg);
-    background: var(--jw-accent, var(--color--lime, #d2ff00));
-  }
-  .jw-proj-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 2px;
-  }
-  .jw-proj-tag {
-    padding: 4px 9px;
-    border-radius: 3px;
-    font-family: "Mona Sans Variable", sans-serif;
-    font-variation-settings: "wght" 660, "wdth" 93;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(221, 225, 210, 0.88);
-    background: rgba(221, 225, 210, 0.06);
-    border: 1px solid rgba(221, 225, 210, 0.14);
-  }
   .jw-proj-actions {
     display: flex;
     align-items: center;
@@ -1918,8 +1873,6 @@ fill="currentColor"/>
       </div>
       <h2 class="jw-proj-title" id="jw-proj-title"></h2>
       <p class="jw-proj-desc" id="jw-proj-desc"></p>
-      <ul class="jw-proj-points" id="jw-proj-points"></ul>
-      <div class="jw-proj-tags" id="jw-proj-tags"></div>
       <div class="jw-proj-actions">
         <a id="jw-proj-cta" class="jw-proj-cta" href="#" target="_blank" rel="noopener">
           <span id="jw-proj-cta-label">Visit Project</span>
@@ -1947,11 +1900,6 @@ fill="currentColor"/>
       accent: "#D2FF00",
       accentSoft: "rgba(210, 255, 0, 0.14)",
       desc: "One API for KRA eTIMS invoicing across cloud, sandbox, and offline Windows deployments.",
-      points: [
-        "Every request is scoped to its merchant, branch, device, and environment.",
-        "Idempotent retries, signed webhooks, VAT rules, and QR-ready receipts."
-      ],
-      tags: ["eTIMS API", "Cloudflare D1", "Multi-Tenant", "M-Pesa", "Windows Runtime"]
     },
     {
       slug: "windows-mcp",
@@ -1963,11 +1911,6 @@ fill="currentColor"/>
       accent: "#D2FF00",
       accentSoft: "rgba(210, 255, 0, 0.14)",
       desc: "An OAuth-secured MCP server that lets AI assistants control a Windows PC.",
-      points: [
-        "Batch up to 40 validated desktop and browser actions in one call.",
-        "Captures screens at 19 FPS—2.9× faster than PIL in benchmarks."
-      ],
-      tags: ["Python", "OAuth 2.1", "MCP v0.4.0", "Playwright", "MIT"]
     },
     {
       slug: "rieng-radio",
@@ -1979,11 +1922,6 @@ fill="currentColor"/>
       accent: "#D2FF00",
       accentSoft: "rgba(210, 255, 0, 0.14)",
       desc: "A music and events platform for streaming, artist releases, digital sales, and ticketing.",
-      points: [
-        "Integrates Paystack payments, digital contracts, downloads, and sales analytics.",
-        "Cloudflare Workers power media delivery and event-ticket workflows."
-      ],
-      tags: ["Next.js 16", "TypeScript", "Supabase", "Paystack", "Cloudflare"]
     },
     {
       slug: "parseify",
@@ -1995,11 +1933,6 @@ fill="currentColor"/>
       accent: "#D2FF00",
       accentSoft: "rgba(210, 255, 0, 0.14)",
       desc: "A Shopify tool that turns messy supplier spreadsheets into clean, validated import files.",
-      points: [
-        "Maps supplier columns automatically—without relying on an LLM.",
-        "Handles variants, barcodes, multi-option products, and mixed weight units."
-      ],
-      tags: ["Python", "Docker", "Supabase", "Lemon Squeezy", "Shopify"]
     }
   ];
 
@@ -2011,8 +1944,6 @@ fill="currentColor"/>
   var badgeEl = document.getElementById("jw-proj-badge");
   var titleEl = document.getElementById("jw-proj-title");
   var descEl = document.getElementById("jw-proj-desc");
-  var pointsEl = document.getElementById("jw-proj-points");
-  var tagsEl = document.getElementById("jw-proj-tags");
   var ctaEl = document.getElementById("jw-proj-cta");
   var ctaLabelEl = document.getElementById("jw-proj-cta-label");
   var closeBtn = document.getElementById("jw-proj-close");
@@ -2032,8 +1963,6 @@ fill="currentColor"/>
     descEl.textContent = p.desc;
     ctaEl.href = p.url;
     ctaLabelEl.textContent = p.ctaLabel;
-    pointsEl.innerHTML = p.points.map(function (pt) { return "<li>" + pt + "</li>"; }).join("");
-    tagsEl.innerHTML = p.tags.map(function (tg) { return '<span class="jw-proj-tag">' + tg + "</span>"; }).join("");
   }
 
   function runFlipIn(sourceImg, p) {
