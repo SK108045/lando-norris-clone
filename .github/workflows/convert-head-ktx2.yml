@@ -1,0 +1,60 @@
+name: Convert Head Textures to KTX2
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - Edits
+      - main
+    paths:
+      - 'public/assets/gl/textures/head/webp/*.webp'
+
+permissions:
+  contents: write
+
+jobs:
+  build-ktx2:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ImageMagick and KTX-Software (toktx)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick curl
+          KTX_VER="4.3.2"
+          curl -sSL "https://github.com/KhronosGroup/KTX-Software/releases/download/v${KTX_VER}/KTX-Software-${KTX_VER}-Linux-x86_64.deb" -o ktx.deb
+          sudo dpkg -i ktx.deb || sudo apt-get install -f -y
+          rm ktx.deb
+          toktx --version
+
+      - name: Convert head WebP textures to KTX2 (UASTC + ZSTD)
+        run: |
+          SRC="public/assets/gl/textures/head/webp"
+          DST="public/assets/gl/textures/head/ktx2"
+          mkdir -p "$DST" /tmp/head_png
+
+          # Diffuse (sRGB color)
+          convert "$SRC/diffuse.webp" "/tmp/head_png/diffuse.png"
+          toktx --t2 --encode uastc --uastc_quality 2 --zcmp 18 --genmipmap --assign_oetf srgb \
+            "$DST/diffuse.ktx2" "/tmp/head_png/diffuse.png"
+
+          # Linear / grayscale data maps
+          for name in alpha depth shadow shadow-softer-edit; do
+            convert "$SRC/${name}.webp" "/tmp/head_png/${name}.png"
+            toktx --t2 --encode uastc --uastc_quality 2 --zcmp 18 --genmipmap --assign_oetf linear \
+              "$DST/${name}.ktx2" "/tmp/head_png/${name}.png"
+          done
+
+      - name: Commit generated KTX2 files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/gl/textures/head/ktx2/*.ktx2
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: regenerate head .ktx2 textures from webp"
+            git push
+          else
+            echo "No KTX2 changes to commit."
+          fi
