@@ -1761,6 +1761,17 @@ fill="currentColor"/>
     letter-spacing: -0.01em;
     color: rgba(221, 225, 210, 0.88);
   }
+  .jw-proj-desc p {
+    margin: 0;
+  }
+  .jw-proj-desc p + p {
+    margin-top: 0.78em;
+  }
+  .jw-proj-desc strong {
+    font-weight: 740;
+    font-variation-settings: "wght" 740, "wdth" 100;
+    color: rgba(243, 245, 238, 0.98);
+  }
   .jw-proj-actions {
     display: flex;
     align-items: center;
@@ -1872,7 +1883,7 @@ fill="currentColor"/>
         <span class="jw-proj-badge" id="jw-proj-badge"></span>
       </div>
       <h2 class="jw-proj-title" id="jw-proj-title"></h2>
-      <p class="jw-proj-desc" id="jw-proj-desc"></p>
+      <div class="jw-proj-desc" id="jw-proj-desc"></div>
       <div class="jw-proj-actions">
         <a id="jw-proj-cta" class="jw-proj-cta" href="#" target="_blank" rel="noopener">
           <span id="jw-proj-cta-label">Visit Project</span>
@@ -1899,7 +1910,25 @@ fill="currentColor"/>
       ctaLabel: "pawatax.co.ke",
       accent: "#D2FF00",
       accentSoft: "rgba(210, 255, 0, 0.14)",
-      desc: "PawaTax helps businesses connect their existing POS and ERP systems to Kenya’s KRA eTIMS invoicing requirements. It gives merchants one place to manage branches, registered devices, products, invoices, and KRA submission workflows—reducing manual fiscal administration while keeping existing sales operations in place. Businesses can issue invoices through a cloud integration or a local runtime designed to keep invoicing available during internet interruptions.",
+      desc: [
+        [
+          { text: "PawaTax helps businesses " },
+          { text: "connect their existing POS and ERP systems", strong: true },
+          { text: " to Kenya’s " },
+          { text: "KRA eTIMS invoicing requirements", strong: true },
+          { text: "." }
+        ],
+        [
+          { text: "It gives merchants " },
+          { text: "one place to manage branches, registered devices, products, invoices, and KRA submission workflows", strong: true },
+          { text: "—reducing manual fiscal administration while keeping existing sales operations in place." }
+        ],
+        [
+          { text: "Businesses can issue invoices through " },
+          { text: "cloud integration or a local runtime", strong: true },
+          { text: " designed to keep invoicing available during internet interruptions." }
+        ]
+      ],
     },
     {
       slug: "windows-mcp",
@@ -1960,7 +1989,25 @@ fill="currentColor"/>
     imgEl.alt = p.title;
     badgeEl.textContent = p.badge;
     titleEl.textContent = p.title;
-    descEl.textContent = p.desc;
+    descEl.replaceChildren();
+    var paragraphs = Array.isArray(p.desc) ? p.desc : [p.desc];
+    paragraphs.forEach(function (paragraph) {
+      var paragraphEl = document.createElement("p");
+      if (Array.isArray(paragraph)) {
+        paragraph.forEach(function (segment) {
+          if (segment.strong) {
+            var strongEl = document.createElement("strong");
+            strongEl.textContent = segment.text;
+            paragraphEl.appendChild(strongEl);
+          } else {
+            paragraphEl.appendChild(document.createTextNode(segment.text));
+          }
+        });
+      } else {
+        paragraphEl.textContent = paragraph;
+      }
+      descEl.appendChild(paragraphEl);
+    });
     ctaEl.href = p.url;
     ctaLabelEl.textContent = p.ctaLabel;
   }
