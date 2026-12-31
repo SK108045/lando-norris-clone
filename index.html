@@ -1946,11 +1946,10 @@ fill="currentColor"/>
       ctaLabel: "pawatax.co.ke",
       accent: "#D2FF00",
       accentSoft: "rgba(210, 255, 0, 0.14)",
-      desc: "Multi-tenant KRA eTIMS fiscalization platform exposing one unified POST /v1/invoices API across an isolated Developer Sandbox, hosted Cloud API (M-Pesa prepaid wallet), and an offline-capable Windows x64 Local Runtime.",
+      desc: "One API for KRA eTIMS invoicing across cloud, sandbox, and offline Windows deployments.",
       points: [
-        "Strict branch-bound API credentials lock every request to its merchant, branch, device, and environment.",
-        "Decoupled signed vs kra_status workflow with idempotent external_id retries and signed webhooks.",
-        "Supports tax codes A–E (16% & 8% VAT inclusive, 0% A/C/D), up to 500 line items, and QR receipts."
+        "Every request is scoped to its merchant, branch, device, and environment.",
+        "Idempotent retries, signed webhooks, VAT rules, and QR-ready receipts."
       ],
       tags: ["eTIMS API", "Cloudflare D1", "Multi-Tenant", "M-Pesa", "Windows Runtime"]
     },
@@ -1963,11 +1962,10 @@ fill="currentColor"/>
       ctaLabel: "github.com/SK108045/Windows_MCP",
       accent: "#D2FF00",
       accentSoft: "rgba(210, 255, 0, 0.14)",
-      desc: "OAuth 2.1-protected Streamable HTTP MCP server giving ChatGPT, Gemini Enterprise, and remote AI clients authenticated control over a Windows PC’s terminal, filesystem, desktop GUI, and Playwright browser — no OpenSSH required.",
+      desc: "An OAuth-secured MCP server that lets AI assistants control a Windows PC.",
       points: [
-        "22 tools including win_run_sequence — batches up to 40 validated GUI/browser actions in one round trip.",
-        "mss screen capture hits 19.1 FPS vs PIL’s 6.5 FPS (2.9× avg, 14× P95 faster) with 64-bit perceptual hashing.",
-        "SHA-256 hashed OAuth tokens in SQLite, 15-min lockout after 5 bad passphrases, and allowlisted Playwright sidecar."
+        "Batch up to 40 validated desktop and browser actions in one call.",
+        "Captures screens at 19 FPS—2.9× faster than PIL in benchmarks."
       ],
       tags: ["Python", "OAuth 2.1", "MCP v0.4.0", "Playwright", "MIT"]
     },
@@ -1980,11 +1978,10 @@ fill="currentColor"/>
       ctaLabel: "riengradio.co.ke",
       accent: "#D2FF00",
       accentSoft: "rgba(210, 255, 0, 0.14)",
-      desc: "Full-stack media streaming, music release, artist contract, merch, and live event ticketing platform built with Next.js 16.4, React 19, Supabase, PostgreSQL, and Cloudflare edge workers.",
+      desc: "A music and events platform for streaming, artist releases, digital sales, and ticketing.",
       points: [
-        "End-to-end routes across /shows, /albums, /mixes, /videos, /merch, /events, /dj-mix-sales, and /sales.",
-        "Backend APIs power Paystack payments, digital contracts & signing, media downloads, and analytics.",
-        "Edge workers handle media delivery and event tickets with automated payment & sales reconciliation tests."
+        "Integrates Paystack payments, digital contracts, downloads, and sales analytics.",
+        "Cloudflare Workers power media delivery and event-ticket workflows."
       ],
       tags: ["Next.js 16", "TypeScript", "Supabase", "Paystack", "Cloudflare"]
     },
@@ -1997,11 +1994,10 @@ fill="currentColor"/>
       ctaLabel: "parseify.online",
       accent: "#D2FF00",
       accentSoft: "rgba(210, 255, 0, 0.14)",
-      desc: "Shopify catalog preparation SaaS that transforms messy supplier CSV/XLSX spreadsheets (up to 10 MiB / 10,000 rows / 250,000 cells) into validated, unpublished Shopify product import CSVs.",
+      desc: "A Shopify tool that turns messy supplier spreadsheets into clean, validated import files.",
       points: [
-        "Zero-LLM 5-layer mapping funnel (saved presets, exact dictionary, fuzzy matching, pattern detection) handles 95%+ instantly.",
-        "Solves real edge cases: Handle grouping, 3 option axes, scientific-notation barcodes, and mixed weight units.",
-        "Backed by Supabase Auth, server-authoritative Lemon Squeezy billing, Swifta webhooks, and Docker Compose."
+        "Maps supplier columns automatically—without relying on an LLM.",
+        "Handles variants, barcodes, multi-option products, and mixed weight units."
       ],
       tags: ["Python", "Docker", "Supabase", "Lemon Squeezy", "Shopify"]
     }
