@@ -109,6 +109,32 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
   pointer-events: none !important;
 }
 </style>
+<style>
+/* Push hero scroll images cleanly BELOW "FIT MATTERS" so zero text is ever blocked,
+   and keep "FIT" + "MATTERS" locked to the exact same size/baseline. */
+.text-on-t-hero-heading.is-off-t {
+  position: relative !important;
+  z-index: 20 !important;
+  font-size: clamp(3rem, 10.6vw, 12.8rem) !important;
+  line-height: 0.92 !important;
+}
+.text-on-t-hero-heading.is-off-t .text-on-t-hero-heading-mona.margin {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  vertical-align: baseline !important;
+  margin-right: 0.16em !important;
+}
+.c.is-off-t-hero-scroll-media {
+  position: relative !important;
+  z-index: 1 !important;
+  margin-top: clamp(90px, 11vw, 170px) !important;
+}
+.off-t-hero-img-slot {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  margin-top: clamp(90px, 11vw, 170px) !important;
+}
+</style>
 </head><body data-edit="true"><div class="css-main"><div class="css-root w-embed"><style>
 
   :root {
