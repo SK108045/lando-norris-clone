@@ -8,6 +8,7 @@ on:
       - main
     paths:
       - 'public/assets/gl/textures/head/webp/*.webp'
+      - '.github/workflows/convert-head-ktx2.yml'
 
 permissions:
   contents: write
@@ -36,13 +37,13 @@ jobs:
           mkdir -p "$DST" /tmp/head_png
 
           # Diffuse (sRGB color)
-          convert "$SRC/diffuse.webp" "/tmp/head_png/diffuse.png"
+          convert "$SRC/diffuse.webp" -flip "/tmp/head_png/diffuse.png"
           toktx --t2 --encode uastc --uastc_quality 2 --zcmp 18 --genmipmap --assign_oetf srgb \
             "$DST/diffuse.ktx2" "/tmp/head_png/diffuse.png"
 
           # Linear / grayscale data maps
           for name in alpha depth shadow shadow-softer-edit; do
-            convert "$SRC/${name}.webp" "/tmp/head_png/${name}.png"
+            convert "$SRC/${name}.webp" -flip "/tmp/head_png/${name}.png"
             toktx --t2 --encode uastc --uastc_quality 2 --zcmp 18 --genmipmap --assign_oetf linear \
               "$DST/${name}.ktx2" "/tmp/head_png/${name}.png"
           done
