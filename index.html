@@ -1195,7 +1195,7 @@ stroke="currentColor"/>
   </g>
 </svg></div><div class="btn-rive-w is-touch-swipe is-locked w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8.51 8.51">
 <g><path d="M7.89 7.89.63.63M.63 7.89 7.89.63" stroke="currentColor" stroke-width="0.17rem"/>
-</g></svg></div></div></div></button><div class="home-hero-touch-desc-w"><div data-home-swipe-desc="unlocked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">tap to lock</div></div><div data-home-swipe-desc="locked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">Back to scroll</div></div></div></div></div></section><section class="s home-marquee"><div class="c is-marquee"><div class="marqee-adv-layout"><div class="marquee-adv-top-w"><div class="marquee-adv-top-layout"><div class="marquee-signature-w"><div data-wf--c-home-hero-icon--variant="ln4" class="home-hero-logo-wrap"><img src="/assets/img/67cecea4e9d311047dcb51e5_ln4-hw-signature2.svg" loading="eager" data-hero-anim="img" alt="John Wakaba signature" class="image is-home-marquee-sig-img w-variant-88b83061-c887-c094-eb94-cbb8cabca5e0 is-1"/><img src="/assets/img/67f517cdc5bb460c3c3b8e5b_ln4-LN-logo-svg.svg" loading="eager" data-hero-anim="img" alt="" class="image is-home-marquee-sig-img w-variant-88b83061-c887-c094-eb94-cbb8cabca5e0 is-ln4-logo"/></div></div><div class="eyebrow-w"><div split-text="chars" data-hero-anim="msg" class="text-eyebrow">Message from John</div></div></div></div><div class="marquee-gl-target-w"><div data-sticky-hero="target" class="marquee-gl-target"><div class="marquee-gl-rive-target"><div class="marquee-gl-rive-w w-embed"><canvas data-rive-object
+</g></svg></div></div></div></button><div class="home-hero-touch-desc-w"><div data-home-swipe-desc="unlocked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">tap to lock</div></div><div data-home-swipe-desc="locked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">Back to scroll</div></div></div></div></div><div class="jw-hero-actions" aria-label="Quick actions"><a href="#jw-projects-grid" class="jw-hero-btn is-lime" onclick="event.preventDefault();var el=document.getElementById('jw-projects-grid');if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(el,{offset:-80});}else if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}"><span>View Work</span><span class="jw-hero-btn-ico" aria-hidden="true">↓</span></a><a href="#footer" class="jw-hero-btn is-outline" onclick="event.preventDefault();var ft=document.querySelector('footer, .footer');if(ft){if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(ft);}else{ft.scrollIntoView({behavior:'smooth'});}}"><span>Contact</span><span class="jw-hero-btn-ico" aria-hidden="true">↗</span></a></div></section><section class="s home-marquee"><div class="c is-marquee"><div class="marqee-adv-layout"><div class="marquee-adv-top-w"><div class="marquee-adv-top-layout"><div class="marquee-signature-w"><div data-wf--c-home-hero-icon--variant="ln4" class="home-hero-logo-wrap"><img src="/assets/img/67cecea4e9d311047dcb51e5_ln4-hw-signature2.svg" loading="eager" data-hero-anim="img" alt="John Wakaba signature" class="image is-home-marquee-sig-img w-variant-88b83061-c887-c094-eb94-cbb8cabca5e0 is-1"/><img src="/assets/img/67f517cdc5bb460c3c3b8e5b_ln4-LN-logo-svg.svg" loading="eager" data-hero-anim="img" alt="" class="image is-home-marquee-sig-img w-variant-88b83061-c887-c094-eb94-cbb8cabca5e0 is-ln4-logo"/></div></div><div class="eyebrow-w"><div split-text="chars" data-hero-anim="msg" class="text-eyebrow">Message from John</div></div></div></div><div class="marquee-gl-target-w"><div data-sticky-hero="target" class="marquee-gl-target"><div class="marquee-gl-rive-target"><div class="marquee-gl-rive-w w-embed"><canvas data-rive-object
         data-rive-file="signature"
         data-rive-artboard="signature"
         data-rive-state-machine="signature_scroll" 
@@ -1543,6 +1543,94 @@ fill="currentColor"/>
     background: linear-gradient(transparent 68%, #d2ff00 68%, #d2ff00 94%, transparent 94%);
     padding: 0 4px;
     opacity: 1 !important;
+  }
+
+
+  /* Bottom-right hero quick action pills matching site GITHUB + menu button design */
+  .jw-hero-actions {
+    position: absolute;
+    right: clamp(16px, 2.2vw, 32px);
+    bottom: clamp(18px, 2.6vw, 32px);
+    z-index: 25;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .jw-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: "Mona Sans Variable", sans-serif;
+    font-variation-settings: "wght" 780, "wdth" 93;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.24s ease,
+      color 0.24s ease,
+      border-color 0.24s ease,
+      box-shadow 0.24s ease;
+  }
+  .jw-hero-btn.is-lime {
+    background: var(--color--lime, #d2ff00);
+    color: #111510;
+    border: 1.5px solid var(--color--lime, #d2ff00);
+    box-shadow: 0 8px 24px rgba(17, 21, 16, 0.08);
+  }
+  .jw-hero-btn.is-lime:hover {
+    transform: translateY(-2px);
+    background: #111510;
+    color: var(--color--lime, #d2ff00);
+    border-color: #111510;
+    box-shadow: 0 12px 28px rgba(17, 21, 16, 0.22);
+  }
+  .jw-hero-btn.is-outline {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #111510;
+    border: 1.5px solid rgba(17, 21, 16, 0.32);
+  }
+  .jw-hero-btn.is-outline:hover {
+    transform: translateY(-2px);
+    background: #111510;
+    color: var(--color--lime, #d2ff00);
+    border-color: #111510;
+    box-shadow: 0 12px 28px rgba(17, 21, 16, 0.18);
+  }
+  .jw-hero-btn-ico {
+    display: inline-block;
+    font-size: 0.92rem;
+    line-height: 1;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .jw-hero-btn.is-lime:hover .jw-hero-btn-ico {
+    transform: translateY(2px);
+  }
+  .jw-hero-btn.is-outline:hover .jw-hero-btn-ico {
+    transform: translate(2px, -2px);
+  }
+  @media (max-width: 767px) {
+    .jw-hero-actions {
+      right: auto;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 72px;
+      gap: 8px;
+    }
+    .jw-hero-btn {
+      height: 38px;
+      padding: 0 14px;
+      font-size: 0.7rem;
+    }
   }
 
   /* High-contrast, larger eyebrow labels transitioning smoothly white -> pure black on scroll */
