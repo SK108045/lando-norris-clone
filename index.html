@@ -2245,10 +2245,13 @@ fill="currentColor"/>
     var vh = window.innerHeight || document.documentElement.clientHeight;
     var scrollable = Math.max(1, r.height - vh);
     var raw = (-r.top) / scrollable;
-    // Stay crisp white early while background is dark green (0 -> 0.18),
-    // smoothly fade to pure black across the dark-green -> white transition (0.18 -> 0.58)
-    var t = Math.max(0, Math.min(1, (raw - 0.18) / 0.40));
-    var c = Math.round(255 * (1 - t));
+    // Stay crisp white only while background is deep dark green (raw < 0.05),
+    // then transition quickly into pure black (0.05 -> 0.16) so it NEVER turns murky grey on the light background
+    var t = Math.max(0, Math.min(1, (raw - 0.05) / 0.11));
+    // Steep ease curve keeps text high-contrast instead of lingering in mid-grey
+    var eased = t * t * (3 - 2 * t);
+    var c = eased >= 0.55 ? 0 : Math.round(255 * (1 - eased * 1.4));
+    c = Math.max(0, Math.min(255, c));
     section.style.setProperty("--jw-interest-ink", "rgb(" + c + "," + c + "," + c + ")");
   }
 
