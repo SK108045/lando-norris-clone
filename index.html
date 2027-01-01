@@ -1195,7 +1195,7 @@ stroke="currentColor"/>
   </g>
 </svg></div><div class="btn-rive-w is-touch-swipe is-locked w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8.51 8.51">
 <g><path d="M7.89 7.89.63.63M.63 7.89 7.89.63" stroke="currentColor" stroke-width="0.17rem"/>
-</g></svg></div></div></div></button><div class="home-hero-touch-desc-w"><div data-home-swipe-desc="unlocked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">tap to lock</div></div><div data-home-swipe-desc="locked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">Back to scroll</div></div></div></div></div><div class="jw-hero-actions" aria-label="Quick actions"><a href="#jw-projects-grid" class="jw-hero-btn is-lime" onclick="event.preventDefault();var el=document.getElementById('jw-projects-grid');if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(el,{offset:-80});}else if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}"><span>View Work</span><span class="jw-hero-btn-ico" aria-hidden="true">↓</span></a><a href="#footer" class="jw-hero-btn is-outline" onclick="event.preventDefault();var ft=document.querySelector('footer, .footer');if(ft){if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(ft);}else{ft.scrollIntoView({behavior:'smooth'});}}"><span>Contact</span><span class="jw-hero-btn-ico" aria-hidden="true">↗</span></a></div></section><section class="s home-marquee"><div class="c is-marquee"><div class="marqee-adv-layout"><div class="marquee-adv-top-w"><div class="marquee-adv-top-layout"><div class="marquee-signature-w"><div data-wf--c-home-hero-icon--variant="ln4" class="home-hero-logo-wrap"><img src="/assets/img/67cecea4e9d311047dcb51e5_ln4-hw-signature2.svg" loading="eager" data-hero-anim="img" alt="John Wakaba signature" class="image is-home-marquee-sig-img w-variant-88b83061-c887-c094-eb94-cbb8cabca5e0 is-1"/><img src="/assets/img/67f517cdc5bb460c3c3b8e5b_ln4-LN-logo-svg.svg" loading="eager" data-hero-anim="img" alt="" class="image is-home-marquee-sig-img w-variant-88b83061-c887-c094-eb94-cbb8cabca5e0 is-ln4-logo"/></div></div><div class="eyebrow-w"><div split-text="chars" data-hero-anim="msg" class="text-eyebrow">Message from John</div></div></div></div><div class="marquee-gl-target-w"><div data-sticky-hero="target" class="marquee-gl-target"><div class="marquee-gl-rive-target"><div class="marquee-gl-rive-w w-embed"><canvas data-rive-object
+</g></svg></div></div></div></button><div class="home-hero-touch-desc-w"><div data-home-swipe-desc="unlocked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">tap to lock</div></div><div data-home-swipe-desc="locked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">Back to scroll</div></div></div></div></div><div class="jw-hero-card" aria-label="Availability and quick actions"><div class="jw-hero-card-top"><span class="jw-hero-status"><span class="jw-status-dot" aria-hidden="true"></span>Available for work</span><span class="jw-hero-clock" id="jw-nairobi-clock">EAT</span></div><div class="jw-hero-card-sub">Fintech APIs &middot; AI Tooling &middot; Full-Stack</div><div class="jw-hero-actions"><a href="#jw-projects-grid" class="jw-hero-btn is-lime" onclick="event.preventDefault();var el=document.getElementById('jw-projects-grid');if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(el,{offset:-80});}else if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}"><span>View Work</span><span class="jw-hero-btn-count">04</span><span class="jw-hero-btn-ico" aria-hidden="true">↓</span></a><a href="#footer" class="jw-hero-btn is-outline" onclick="event.preventDefault();var ft=document.querySelector('footer, .footer');if(ft){if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(ft);}else{ft.scrollIntoView({behavior:'smooth'});}}"><span>Contact</span><span class="jw-hero-btn-ico" aria-hidden="true">↗</span></a></div></div></section><section class="s home-marquee"><div class="c is-marquee"><div class="marqee-adv-layout"><div class="marquee-adv-top-w"><div class="marquee-adv-top-layout"><div class="marquee-signature-w"><div data-wf--c-home-hero-icon--variant="ln4" class="home-hero-logo-wrap"><img src="/assets/img/67cecea4e9d311047dcb51e5_ln4-hw-signature2.svg" loading="eager" data-hero-anim="img" alt="John Wakaba signature" class="image is-home-marquee-sig-img w-variant-88b83061-c887-c094-eb94-cbb8cabca5e0 is-1"/><img src="/assets/img/67f517cdc5bb460c3c3b8e5b_ln4-LN-logo-svg.svg" loading="eager" data-hero-anim="img" alt="" class="image is-home-marquee-sig-img w-variant-88b83061-c887-c094-eb94-cbb8cabca5e0 is-ln4-logo"/></div></div><div class="eyebrow-w"><div split-text="chars" data-hero-anim="msg" class="text-eyebrow">Message from John</div></div></div></div><div class="marquee-gl-target-w"><div data-sticky-hero="target" class="marquee-gl-target"><div class="marquee-gl-rive-target"><div class="marquee-gl-rive-w w-embed"><canvas data-rive-object
         data-rive-file="signature"
         data-rive-artboard="signature"
         data-rive-state-machine="signature_scroll" 
@@ -1546,28 +1546,92 @@ fill="currentColor"/>
   }
 
 
-  /* Bottom-right hero quick action pills matching site GITHUB + menu button design */
-  .jw-hero-actions {
+  /* Bottom-right hero editorial status card + quick action buttons */
+  .jw-hero-card {
     position: absolute;
     right: clamp(16px, 2.2vw, 32px);
     bottom: clamp(18px, 2.6vw, 32px);
     z-index: 25;
     display: flex;
-    align-items: center;
+    flex-direction: column;
     gap: 10px;
+    padding: 13px 14px 14px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(17, 21, 16, 0.16);
+    box-shadow: 0 18px 42px rgba(17, 21, 16, 0.08);
+    font-family: "Mona Sans Variable", sans-serif;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .jw-hero-card:hover {
+    border-color: rgba(17, 21, 16, 0.34);
+    box-shadow: 0 22px 50px rgba(17, 21, 16, 0.12);
+  }
+  .jw-hero-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(17, 21, 16, 0.1);
+  }
+  .jw-hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-variation-settings: "wght" 760, "wdth" 93;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #111510;
+  }
+  .jw-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #84cc16;
+    box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.75);
+    animation: jwPulseDot 2s ease-out infinite;
+  }
+  @keyframes jwPulseDot {
+    0% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.8); }
+    70% { box-shadow: 0 0 0 7px rgba(163, 230, 53, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0); }
+  }
+  .jw-hero-clock {
+    font-variation-settings: "wght" 660, "wdth" 95;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(17, 21, 16, 0.58);
+  }
+  .jw-hero-card-sub {
+    font-variation-settings: "wght" 540, "wdth" 98;
+    font-size: 0.76rem;
+    letter-spacing: 0.01em;
+    color: rgba(17, 21, 16, 0.72);
+    line-height: 1.25;
+  }
+  .jw-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   .jw-hero-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: 44px;
-    padding: 0 18px;
+    gap: 7px;
+    height: 42px;
+    padding: 0 16px;
     border-radius: 6px;
     text-decoration: none;
     font-family: "Mona Sans Variable", sans-serif;
     font-variation-settings: "wght" 780, "wdth" 93;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     white-space: nowrap;
@@ -1583,7 +1647,7 @@ fill="currentColor"/>
     background: var(--color--lime, #d2ff00);
     color: #111510;
     border: 1.5px solid var(--color--lime, #d2ff00);
-    box-shadow: 0 8px 24px rgba(17, 21, 16, 0.08);
+    box-shadow: 0 6px 18px rgba(17, 21, 16, 0.08);
   }
   .jw-hero-btn.is-lime:hover {
     transform: translateY(-2px);
@@ -1592,12 +1656,23 @@ fill="currentColor"/>
     border-color: #111510;
     box-shadow: 0 12px 28px rgba(17, 21, 16, 0.22);
   }
-  .jw-hero-btn.is-outline {
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+  .jw-hero-btn-count {
+    font-size: 0.62rem;
+    font-variation-settings: "wght" 700, "wdth" 90;
+    padding: 2px 5px;
+    border-radius: 3px;
+    background: rgba(17, 21, 16, 0.12);
     color: #111510;
-    border: 1.5px solid rgba(17, 21, 16, 0.32);
+    transition: background-color 0.24s ease, color 0.24s ease;
+  }
+  .jw-hero-btn.is-lime:hover .jw-hero-btn-count {
+    background: rgba(210, 255, 0, 0.16);
+    color: var(--color--lime, #d2ff00);
+  }
+  .jw-hero-btn.is-outline {
+    background: rgba(255, 255, 255, 0.9);
+    color: #111510;
+    border: 1.5px solid rgba(17, 21, 16, 0.28);
   }
   .jw-hero-btn.is-outline:hover {
     transform: translateY(-2px);
@@ -1608,7 +1683,7 @@ fill="currentColor"/>
   }
   .jw-hero-btn-ico {
     display: inline-block;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     line-height: 1;
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -1619,17 +1694,26 @@ fill="currentColor"/>
     transform: translate(2px, -2px);
   }
   @media (max-width: 767px) {
-    .jw-hero-actions {
+    .jw-hero-card {
       right: auto;
       left: 50%;
       transform: translateX(-50%);
-      bottom: 72px;
-      gap: 8px;
+      bottom: 66px;
+      padding: 10px 12px 11px;
+      gap: 7px;
+      width: min(92vw, 310px);
+    }
+    .jw-hero-card-sub {
+      display: none;
+    }
+    .jw-hero-actions {
+      width: 100%;
     }
     .jw-hero-btn {
-      height: 38px;
-      padding: 0 14px;
-      font-size: 0.7rem;
+      flex: 1;
+      height: 36px;
+      padding: 0 10px;
+      font-size: 0.68rem;
     }
   }
 
@@ -2347,6 +2431,31 @@ fill="currentColor"/>
   window.addEventListener("resize", updateInterestInk, { passive: true });
   requestAnimationFrame(updateInterestInk);
   setTimeout(updateInterestInk, 300);
+})();
+</script>
+
+<!-- JW Live Nairobi EAT Clock -->
+<script>
+(function () {
+  var el = document.getElementById("jw-nairobi-clock");
+  if (!el) return;
+  function tick() {
+    try {
+      var now = new Date();
+      var fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Africa/Nairobi",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).format(now);
+      el.textContent = fmt + " EAT";
+    } catch (e) {
+      el.textContent = "NAIROBI · EAT";
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
 })();
 </script>
 </body></html>
