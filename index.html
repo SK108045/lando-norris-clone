@@ -2454,15 +2454,17 @@ fill="currentColor"/>
     }
 
     function onFirstInteract(e) {
-      if (userPaused) return;
-      if (e && btn.contains(e.target)) return;
+      if (userPaused || !audio.paused) return;
+      if (e && e.target instanceof Element && e.target.closest('#jw-turntable')) return;
       tryPlay();
     }
 
     function cleanupUnlock() {
-      window.removeEventListener('pointerdown', onFirstInteract);
-      window.removeEventListener('keydown', onFirstInteract);
-      window.removeEventListener('touchstart', onFirstInteract);
+      window.removeEventListener('pointerdown', onFirstInteract, true);
+      window.removeEventListener('pointerup', onFirstInteract, true);
+      window.removeEventListener('click', onFirstInteract, true);
+      window.removeEventListener('touchend', onFirstInteract, true);
+      window.removeEventListener('keydown', onFirstInteract, true);
     }
 
     btn.addEventListener('click', (e) => {
@@ -2478,9 +2480,17 @@ fill="currentColor"/>
       }
     });
 
-    window.addEventListener('pointerdown', onFirstInteract, { passive: true });
-    window.addEventListener('keydown', onFirstInteract, { passive: true });
-    window.addEventListener('touchstart', onFirstInteract, { passive: true });
+    // Capture-phase listeners (same pattern as FloatingRadioBar.tsx) so Lenis/GSAP/WebGL cannot swallow the gesture
+    window.addEventListener('pointerdown', onFirstInteract, true);
+    window.addEventListener('pointerup', onFirstInteract, true);
+    window.addEventListener('click', onFirstInteract, true);
+    window.addEventListener('touchend', onFirstInteract, true);
+    window.addEventListener('keydown', onFirstInteract, true);
+
+    // Retry once the Cloudinary MP3 finishes buffering enough to play
+    audio.addEventListener('canplay', () => {
+      if (!userPaused && audio.paused) tryPlay();
+    }, { once: true });
 
     // Attempt immediate playback once the page loads
     tryPlay();
