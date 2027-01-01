@@ -92,6 +92,31 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
 .s.is-horizontal-track .text-title-lg-brier {
   color: #111510 !important;
 }
+
+/* Fit 10-letter "FIT MATTERS" cleanly inside the viewport (original was sized for 8-letter "OFFTRACK") */
+.text-on-t-hero-heading.is-off-t {
+  font-size: clamp(3.2rem, 11.4vw, 14rem) !important;
+  line-height: 0.9 !important;
+  letter-spacing: -0.02em !important;
+  white-space: nowrap !important;
+  text-align: center !important;
+}
+.text-on-t-hero-heading.is-off-t .text-on-t-hero-heading-mona.margin {
+  margin-right: 0.16em !important;
+}
+/* Ensure fashion portrait renders sharply on top of the hero flip container */
+.off-t-hero-img-w {
+  position: relative !important;
+  overflow: hidden !important;
+}
+.off-t-hero-img-w::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/assets/img/why-fit-matters.jpg') center 22% / cover no-repeat;
+  z-index: 3;
+  pointer-events: none;
+}
 </style>
 </head><body data-edit="true"><div class="css-main"><div class="css-root w-embed"><style>
 
