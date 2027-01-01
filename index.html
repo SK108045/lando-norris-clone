@@ -70,118 +70,140 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
     }
   }
 
-  /* Writing / Blogs section below Work grid */
+  /* Kinetic full-bleed Blog stage (zero-slop editorial design) */
+  .jw-blogs-wrap {
+    width: 100%;
+    max-width: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
   .jw-blogs {
-    margin-top: clamp(64px, 8vw, 108px);
-    padding-top: clamp(32px, 4vw, 52px);
-    border-top: 1px solid rgba(221, 225, 210, 0.14);
+    margin-top: clamp(72px, 10vw, 140px);
+    padding: 0;
+    position: relative;
   }
-  .jw-blogs-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 28px;
-    flex-wrap: wrap;
-  }
-  .jw-blogs-kicker {
-    font-family: "Mona Sans Variable", sans-serif;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #d2ff00;
-    margin-bottom: 8px;
-  }
-  .jw-blogs-title {
+  .jw-blog-stage-label {
     font-family: "Brier", "Mona Sans Variable", sans-serif;
-    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-size: clamp(0.85rem, 1.2vw, 1rem);
     font-weight: 700;
-    letter-spacing: -0.03em;
-    line-height: 0.98;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #dde1d2;
+    color: rgba(221, 225, 210, 0.42);
+    padding: 0 clamp(20px, 4vw, 56px) 18px;
     margin: 0;
   }
-  .jw-blogs-count {
-    font-family: "Mona Sans Variable", sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(221, 225, 210, 0.55);
-  }
-  .jw-blog-list {
+  .jw-blog-slab {
+    position: relative;
     display: flex;
-    flex-direction: column;
-    border-top: 1px solid rgba(221, 225, 210, 0.14);
-  }
-  .jw-blog-row {
-    display: grid;
-    grid-template-columns: 56px 1fr auto;
     align-items: center;
-    gap: 16px 24px;
-    padding: clamp(22px, 3vw, 30px) 12px;
-    border-bottom: 1px solid rgba(221, 225, 210, 0.14);
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    padding: clamp(30px, 5vw, 62px) clamp(20px, 4vw, 56px);
+    border-top: 1px solid rgba(221, 225, 210, 0.16);
+    border-bottom: 1px solid rgba(221, 225, 210, 0.16);
     text-decoration: none;
-    color: #dde1d2;
-    transition: background-color 0.25s ease, padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+    overflow: hidden;
+    background: transparent;
+    cursor: pointer;
   }
-  .jw-blog-row:hover {
-    background: rgba(210, 255, 0, 0.05);
-    padding-left: 22px;
-    border-bottom-color: #d2ff00;
+  /* Liquid lime flood wipe layer */
+  .jw-blog-slab-fill {
+    position: absolute;
+    inset: 0;
+    background: #d2ff00;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.52s cubic-bezier(0.76, 0, 0.24, 1);
+    z-index: 0;
+    pointer-events: none;
   }
-  .jw-blog-num {
+  .jw-blog-slab:hover .jw-blog-slab-fill {
+    clip-path: inset(0 0 0 0);
+  }
+  .jw-blog-display {
+    position: relative;
+    z-index: 2;
+    margin: 0;
     font-family: "Brier", "Mona Sans Variable", sans-serif;
-    font-size: 1.1rem;
+    font-size: clamp(2.1rem, 6.2vw, 6rem);
     font-weight: 700;
-    color: #d2ff00;
-    letter-spacing: 0.04em;
-  }
-  .jw-blog-main {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-  }
-  .jw-blog-post-title {
-    font-family: "Brier", "Mona Sans Variable", sans-serif;
-    font-size: clamp(1.25rem, 2.3vw, 1.75rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    color: #ffffff;
-    transition: color 0.25s ease;
-  }
-  .jw-blog-row:hover .jw-blog-post-title {
-    color: #d2ff00;
-  }
-  .jw-blog-meta {
-    font-family: "Mona Sans Variable", sans-serif;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
     text-transform: uppercase;
-    color: rgba(221, 225, 210, 0.58);
+    color: transparent;
+    -webkit-text-stroke: 1.4px rgba(221, 225, 210, 0.55);
+    transition:
+      color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      -webkit-text-stroke-color 0.4s ease,
+      transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .jw-blog-arrow {
-    font-family: "Mona Sans Variable", sans-serif;
-    font-size: 1.35rem;
-    font-weight: 700;
+  .jw-blog-display em {
+    font-style: normal;
     color: #dde1d2;
-    transition: transform 0.25s ease, color 0.25s ease;
+    -webkit-text-stroke: 0px transparent;
+    transition: color 0.35s ease;
   }
-  .jw-blog-row:hover .jw-blog-arrow {
-    transform: translate(4px, -4px);
+  .jw-blog-slab:hover .jw-blog-display {
+    color: #111510;
+    -webkit-text-stroke-color: #111510;
+    transform: translateX(10px);
+  }
+  .jw-blog-slab:hover .jw-blog-display em {
+    color: #111510;
+  }
+  .jw-blog-slab-arrow {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    width: clamp(54px, 6vw, 84px);
+    height: clamp(54px, 6vw, 84px);
+    border-radius: 999px;
+    border: 1.5px solid rgba(221, 225, 210, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     color: #d2ff00;
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    font-weight: 700;
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      color 0.35s ease;
   }
-  @media (max-width: 640px) {
-    .jw-blog-row {
-      grid-template-columns: 36px 1fr auto;
-      gap: 10px 14px;
-      padding: 20px 6px;
-    }
+  .jw-blog-slab:hover .jw-blog-slab-arrow {
+    background: #111510;
+    border-color: #111510;
+    color: #d2ff00;
+    transform: rotate(45deg) scale(1.08);
+  }
+  /* Floating cursor-tracked isometric artifact */
+  .jw-blog-float {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 118px;
+    height: 118px;
+    border-radius: 12px;
+    background: #111510;
+    border: 1px solid rgba(210, 255, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.75) rotate(-8deg);
+    transition: opacity 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+  }
+  .jw-blog-float.is-on {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(-4deg);
+  }
+  @media (max-width: 767px) {
+    .jw-blog-float { display: none; }
+    .jw-blog-slab-arrow { width: 46px; height: 46px; font-size: 1.2rem; }
   }
 </style>
 </head><body data-edit=""><div class="css-main"><div class="css-root w-embed"><style>
@@ -1385,7 +1407,7 @@ stroke="var(--color--lime)" stroke-width="2"/>
         stroke="currentColor" stroke-width="2"
         vector-effect="non-scaling-stroke"
         />
-</svg></div></div><div class="helmet-grid-frame-w mobile"><div class="helmet-grid-frame is-overlay w-embed"><svg width="100%" height="100%" viewBox="0 0 187 188" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z" stroke="var(--color--lime)" stroke-width="2"/></div><div class="helmet-grid-frame is-base w-embed"><svg width="100%" height="100%" viewBox="0 0 187 188" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z" stroke="currentColor" stroke-width="1"/></div></div><div class="helmet-grid-item-img-w"><div class="helmet-grid-item-img-helmet-w"><img src="/assets/img/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF_Helmet-base.webp" loading="lazy" alt="" sizes="100vw" srcset="/assets/img/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF_Helmet-base-p-500.webp 500w, https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF%20Helmet-base-p-800.webp 800w, /assets/img/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF_Helmet-base.webp 823w" class="helmet-grid-item-img-helmet"/></div><img src="https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover.webp" loading="lazy" alt="" sizes="100vw" srcset="https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover-p-500.webp 500w, https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover-p-800.webp 800w, https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover.webp 823w" class="helmet-grid-item-reveal-img"/></div></div><div class="helmet-grid-item-text-w"><h3 class="text-title-small-label text">GIF</h3><div class="helmet-grid-item-date-w"><div class="text-title-small-label date">2024</div></div><div class="helmet-grid-extender"><img src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w" alt="" class="helmet-grid-extender-img"/><img src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w" alt="" class="helmet-grid-extender-img is-overlay"/></div></div></div></div></div></div><div data-nav-theme-target="light" class="helmet-nav-theme-target"></div></div><div class="c jw-blogs-wrap"><div id="jw-blogs" class="jw-blogs"><div class="jw-blogs-head"><div><div class="jw-blogs-kicker">Writing</div><h2 class="jw-blogs-title">Blogs &amp; Notes</h2></div><div class="jw-blogs-count">01 Entry</div></div><div class="jw-blog-list"><a href="/blog/infrastructure-as-code" class="jw-blog-row"><span class="jw-blog-num">01</span><div class="jw-blog-main"><div class="jw-blog-post-title">Infrastructure as Code: Treating Servers Like Software</div><div class="jw-blog-meta">DevOps &amp; Systems · 5 min read</div></div><span class="jw-blog-arrow" aria-hidden="true">↗</span></a></div></div></div></section><section data-nav-theme-target="light" class="s"><div class="c is-callout"><div class="callout-layout"><div class="callout-rive-w"><div class="callout-icon w-embed"><canvas data-rive-object
+</svg></div></div><div class="helmet-grid-frame-w mobile"><div class="helmet-grid-frame is-overlay w-embed"><svg width="100%" height="100%" viewBox="0 0 187 188" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z" stroke="var(--color--lime)" stroke-width="2"/></div><div class="helmet-grid-frame is-base w-embed"><svg width="100%" height="100%" viewBox="0 0 187 188" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z" stroke="currentColor" stroke-width="1"/></div></div><div class="helmet-grid-item-img-w"><div class="helmet-grid-item-img-helmet-w"><img src="/assets/img/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF_Helmet-base.webp" loading="lazy" alt="" sizes="100vw" srcset="/assets/img/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF_Helmet-base-p-500.webp 500w, https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF%20Helmet-base-p-800.webp 800w, /assets/img/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF_Helmet-base.webp 823w" class="helmet-grid-item-img-helmet"/></div><img src="https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover.webp" loading="lazy" alt="" sizes="100vw" srcset="https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover-p-500.webp 500w, https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover-p-800.webp 800w, https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover.webp 823w" class="helmet-grid-item-reveal-img"/></div></div><div class="helmet-grid-item-text-w"><h3 class="text-title-small-label text">GIF</h3><div class="helmet-grid-item-date-w"><div class="text-title-small-label date">2024</div></div><div class="helmet-grid-extender"><img src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w" alt="" class="helmet-grid-extender-img"/><img src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w" alt="" class="helmet-grid-extender-img is-overlay"/></div></div></div></div></div></div><div data-nav-theme-target="light" class="helmet-nav-theme-target"></div></div><div class="jw-blogs-wrap"><div id="jw-blogs" class="jw-blogs"><p class="jw-blog-stage-label">Blog</p><a href="/blog/infrastructure-as-code" class="jw-blog-slab" id="jw-blog-slab-1"><span class="jw-blog-slab-fill" aria-hidden="true"></span><h2 class="jw-blog-display"><em>Infrastructure</em> as Code</h2><span class="jw-blog-slab-arrow" aria-hidden="true">↗</span></a></div></div></section><section data-nav-theme-target="light" class="s"><div class="c is-callout"><div class="callout-layout"><div class="callout-rive-w"><div class="callout-icon w-embed"><canvas data-rive-object
         data-rive-file="reef"
         data-rive-artboard="helmet-reef"
         data-rive-state-machine="helmet-reef_scroll" 
@@ -2671,6 +2693,48 @@ fill="currentColor"/>
   syncHeroCorners();
   setTimeout(syncHeroCorners, 250);
   setTimeout(syncHeroCorners, 900);
+})();
+</script>
+<div class="jw-blog-float" id="jw-blog-float" aria-hidden="true">
+  <svg width="78" height="78" viewBox="0 0 100 100" fill="none">
+    <polygon points="50,14 86,32 50,50 14,32" stroke="#d2ff00" stroke-width="2" fill="rgba(210,255,0,0.08)"/>
+    <polyline points="14,32 14,44 50,62 86,44 86,32" stroke="#dde1d2" stroke-width="1.8"/>
+    <polyline points="14,50 14,62 50,80 86,62 86,50" stroke="#dde1d2" stroke-width="1.8"/>
+    <line x1="50" y1="50" x2="50" y2="80" stroke="#d2ff00" stroke-width="2" stroke-dasharray="4 4"/>
+    <circle cx="50" cy="32" r="3.5" fill="#d2ff00"/>
+  </svg>
+</div>
+<script>
+(() => {
+  const slab = document.getElementById('jw-blog-slab-1');
+  const floater = document.getElementById('jw-blog-float');
+  if (!slab || !floater) return;
+  let fx = 0, fy = 0, tx = 0, ty = 0, active = false;
+  function tick() {
+    if (!active) return;
+    fx += (tx - fx) * 0.16;
+    fy += (ty - fy) * 0.16;
+    floater.style.left = fx + 'px';
+    floater.style.top = fy + 'px';
+    requestAnimationFrame(tick);
+  }
+  slab.addEventListener('mouseenter', (e) => {
+    active = true;
+    fx = tx = e.clientX;
+    fy = ty = e.clientY;
+    floater.style.left = fx + 'px';
+    floater.style.top = fy + 'px';
+    floater.classList.add('is-on');
+    requestAnimationFrame(tick);
+  });
+  slab.addEventListener('mousemove', (e) => {
+    tx = e.clientX;
+    ty = e.clientY;
+  });
+  slab.addEventListener('mouseleave', () => {
+    active = false;
+    floater.classList.remove('is-on');
+  });
 })();
 </script>
 </body></html>
