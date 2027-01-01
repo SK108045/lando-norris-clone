@@ -188,33 +188,174 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
     color: #d2ff00;
     transform: translate(3px, -3px) scale(1.08);
   }
-  /* Floating cursor-tracked isometric artifact */
+  /* Category micro-label (SWE / FASHION) */
+  .jw-blog-meta-col {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .jw-blog-cat {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(221, 225, 210, 0.58);
+    transition: color 0.35s ease;
+  }
+  .jw-blog-slab:hover .jw-blog-cat {
+    color: #111510;
+  }
+  /* Floating cursor-tracked isometric artifact clamped strictly INSIDE the slab */
   .jw-blog-float {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 118px;
-    height: 118px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(72px, 8vw, 108px);
+    height: clamp(72px, 8vw, 108px);
     border-radius: 12px;
     background: #111510;
-    border: 1px solid rgba(210, 255, 0, 0.55);
+    border: 1px solid rgba(210, 255, 0, 0.45);
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
-    z-index: 60;
+    z-index: 3;
     opacity: 0;
-    transform: translate(-50%, -125%) scale(0.72) rotate(-8deg);
+    transform: translate(-50%, -50%) scale(0.76) rotate(-8deg);
     transition: opacity 0.25s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36);
+    will-change: left, top, transform, opacity;
   }
   .jw-blog-float.is-on {
     opacity: 1;
-    transform: translate(-50%, -125%) scale(0.92) rotate(-4deg);
+    transform: translate(-50%, -50%) scale(0.92) rotate(-4deg);
+  }
+  .jw-blog-float svg {
+    width: 66%;
+    height: 66%;
+  }
+  /* Blog 02: Dark monochrome Fashion slab with left-to-right sliding portrait */
+  .jw-blog-fit {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    min-height: clamp(164px, 19vw, 236px);
+    padding: clamp(32px, 5vw, 60px) clamp(20px, 4vw, 56px);
+    border-bottom: 1px solid rgba(221, 225, 210, 0.16);
+    background: #0a0c0a;
+    color: #dde1d2;
+    text-decoration: none;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer;
+  }
+  .jw-blog-fit::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: #d2ff00;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 5;
+    pointer-events: none;
+  }
+  .jw-blog-fit:hover::before {
+    transform: scaleX(1);
+  }
+  .jw-fit-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .jw-fit-mover {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    height: 100%;
+    width: auto;
+    aspect-ratio: 361 / 214;
+    will-change: transform;
+    animation: jwFitSlide 14s ease-in-out infinite alternate;
+    filter: contrast(1.08) brightness(0.92);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    transition: filter 0.45s ease;
+  }
+  .jw-fit-mover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+  }
+  .jw-blog-fit:hover .jw-fit-mover {
+    filter: contrast(1.16) brightness(1.05);
+  }
+  @keyframes jwFitSlide {
+    0% { transform: translate3d(2vw, 0, 0) scale(1.04); }
+    100% { transform: translate3d(calc(100vw - 100% - 8vw), 0, 0) scale(1.04); }
+  }
+  .jw-fit-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(10, 12, 10, 0.88) 0%, rgba(10, 12, 10, 0.4) 48%, rgba(10, 12, 10, 0.82) 100%),
+      linear-gradient(180deg, rgba(10, 12, 10, 0.35) 0%, transparent 35%, transparent 65%, rgba(10, 12, 10, 0.45) 100%);
+  }
+  .jw-blog-fit .jw-blog-cat {
+    color: #d2ff00;
+  }
+  .jw-blog-fit .jw-blog-display-fit {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-family: "Brier", "Mona Sans Variable", sans-serif;
+    font-size: clamp(1.85rem, 4.4vw, 4.2rem);
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    color: #dde1d2;
+    text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
+    transition: color 0.3s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .jw-blog-fit:hover .jw-blog-display-fit {
+    color: #f8f9f5;
+    transform: translateX(10px);
+  }
+  .jw-blog-fit .jw-blog-slab-arrow {
+    color: #dde1d2;
+    border-color: rgba(221, 225, 210, 0.3);
+  }
+  .jw-blog-fit:hover .jw-blog-slab-arrow {
+    background: #d2ff00;
+    border-color: #d2ff00;
+    color: #111510;
+    transform: translate(3px, -3px) scale(1.08);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jw-fit-mover { animation: none; transform: translate3d(38vw, 0, 0); }
   }
   @media (max-width: 767px) {
     .jw-blog-float { display: none; }
     .jw-blog-slab-arrow { width: 46px; height: 46px; font-size: 1.2rem; }
+    @keyframes jwFitSlide {
+      0% { transform: translate3d(-4%, 0, 0) scale(1.06); }
+      100% { transform: translate3d(28%, 0, 0) scale(1.06); }
+    }
   }
 </style>
 </head><body data-edit=""><div class="css-main"><div class="css-root w-embed"><style>
@@ -1418,7 +1559,7 @@ stroke="var(--color--lime)" stroke-width="2"/>
         stroke="currentColor" stroke-width="2"
         vector-effect="non-scaling-stroke"
         />
-</svg></div></div><div class="helmet-grid-frame-w mobile"><div class="helmet-grid-frame is-overlay w-embed"><svg width="100%" height="100%" viewBox="0 0 187 188" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z" stroke="var(--color--lime)" stroke-width="2"/></div><div class="helmet-grid-frame is-base w-embed"><svg width="100%" height="100%" viewBox="0 0 187 188" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z" stroke="currentColor" stroke-width="1"/></div></div><div class="helmet-grid-item-img-w"><div class="helmet-grid-item-img-helmet-w"><img src="/assets/img/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF_Helmet-base.webp" loading="lazy" alt="" sizes="100vw" srcset="/assets/img/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF_Helmet-base-p-500.webp 500w, https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF%20Helmet-base-p-800.webp 800w, /assets/img/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF_Helmet-base.webp 823w" class="helmet-grid-item-img-helmet"/></div><img src="https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover.webp" loading="lazy" alt="" sizes="100vw" srcset="https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover-p-500.webp 500w, https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover-p-800.webp 800w, https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover.webp 823w" class="helmet-grid-item-reveal-img"/></div></div><div class="helmet-grid-item-text-w"><h3 class="text-title-small-label text">GIF</h3><div class="helmet-grid-item-date-w"><div class="text-title-small-label date">2024</div></div><div class="helmet-grid-extender"><img src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w" alt="" class="helmet-grid-extender-img"/><img src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w" alt="" class="helmet-grid-extender-img is-overlay"/></div></div></div></div></div></div><div data-nav-theme-target="light" class="helmet-nav-theme-target"></div></div><div class="jw-blogs-wrap"><div id="jw-blogs" class="jw-blogs"><p class="jw-blog-stage-label">Blog</p><a href="/blog/infrastructure-as-code" class="jw-blog-slab" id="jw-blog-slab-1"><span class="jw-blog-slab-fill" aria-hidden="true"></span><h2 class="jw-blog-display"><em>Infrastructure</em> as Code</h2><span class="jw-blog-slab-arrow" aria-hidden="true">↗</span></a></div></div></section><section data-nav-theme-target="light" class="s"><div class="c is-callout"><div class="callout-layout"><div class="callout-rive-w"><div class="callout-icon w-embed"><canvas data-rive-object
+</svg></div></div><div class="helmet-grid-frame-w mobile"><div class="helmet-grid-frame is-overlay w-embed"><svg width="100%" height="100%" viewBox="0 0 187 188" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z" stroke="var(--color--lime)" stroke-width="2"/></div><div class="helmet-grid-frame is-base w-embed"><svg width="100%" height="100%" viewBox="0 0 187 188" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 .5h170.12a7.5 7.5 0 0 1 7.5 7.5v154.61a7.5 7.5 0 0 1-7.5 7.5H60.681a10.5 10.5 0 0 0-8.21 3.954l-7.86 9.858a9.5 9.5 0 0 1-7.427 3.578H8A7.5 7.5 0 0 1 .5 180V8A7.5 7.5 0 0 1 8 .5Z" stroke="currentColor" stroke-width="1"/></div></div><div class="helmet-grid-item-img-w"><div class="helmet-grid-item-img-helmet-w"><img src="/assets/img/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF_Helmet-base.webp" loading="lazy" alt="" sizes="100vw" srcset="/assets/img/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF_Helmet-base-p-500.webp 500w, https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF%20Helmet-base-p-800.webp 800w, /assets/img/68305a7d4e96d5f8f44f7803_In-helm-2024-GIF_Helmet-base.webp 823w" class="helmet-grid-item-img-helmet"/></div><img src="https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover.webp" loading="lazy" alt="" sizes="100vw" srcset="https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover-p-500.webp 500w, https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover-p-800.webp 800w, https://cdn.prod.website-files.com/67d97a68478fe87e30c67abe/68305a8e13a9b59a5e99cafe_In-helm-2024-GIF%20Helmet-hover.webp 823w" class="helmet-grid-item-reveal-img"/></div></div><div class="helmet-grid-item-text-w"><h3 class="text-title-small-label text">GIF</h3><div class="helmet-grid-item-date-w"><div class="text-title-small-label date">2024</div></div><div class="helmet-grid-extender"><img src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41c00f127bc68e2462635_ln4-2-helm-mask-extender-grey-fade.png 669w" alt="" class="helmet-grid-extender-img"/><img src="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade-p-500.png 500w, https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67e41235ad69136bdc861b67_ln4-2-helm-mask-extender-lime-fade.png 669w" alt="" class="helmet-grid-extender-img is-overlay"/></div></div></div></div></div></div><div data-nav-theme-target="light" class="helmet-nav-theme-target"></div></div><div class="jw-blogs-wrap"><div id="jw-blogs" class="jw-blogs"><p class="jw-blog-stage-label">Blog</p><a href="/blog/infrastructure-as-code" class="jw-blog-slab" id="jw-blog-slab-1"><span class="jw-blog-slab-fill" aria-hidden="true"></span><div class="jw-blog-meta-col"><span class="jw-blog-cat">01 · SWE — Software Engineering</span><h2 class="jw-blog-display"><em>Infrastructure</em> as Code</h2></div><div class="jw-blog-float" id="jw-blog-float" aria-hidden="true"><svg width="78" height="78" viewBox="0 0 100 100" fill="none"><polygon points="50,14 86,32 50,50 14,32" stroke="#d2ff00" stroke-width="2" fill="rgba(210,255,0,0.08)"/><polyline points="14,32 14,44 50,62 86,44 86,32" stroke="#dde1d2" stroke-width="1.8"/><polyline points="14,50 14,62 50,80 86,62 86,50" stroke="#dde1d2" stroke-width="1.8"/><line x1="50" y1="50" x2="50" y2="80" stroke="#d2ff00" stroke-width="2" stroke-dasharray="4 4"/><circle cx="50" cy="32" r="3.5" fill="#d2ff00"/></svg></div><span class="jw-blog-slab-arrow" aria-hidden="true">↗</span></a><a href="#jw-blog-slab-2" class="jw-blog-fit" id="jw-blog-slab-2"><div class="jw-fit-stage" aria-hidden="true"><div class="jw-fit-mover"><img src="/assets/img/why-fit-matters.jpg" alt="" loading="lazy" /></div></div><div class="jw-fit-scrim" aria-hidden="true"></div><div class="jw-blog-meta-col"><span class="jw-blog-cat">04 · Fashion — Style &amp; Proportions</span><h2 class="jw-blog-display-fit">Why Fit Matters More Than the Brand.</h2></div><span class="jw-blog-slab-arrow" aria-hidden="true">↗</span></a></div></div></section><section data-nav-theme-target="light" class="s"><div class="c is-callout"><div class="callout-layout"><div class="callout-rive-w"><div class="callout-icon w-embed"><canvas data-rive-object
         data-rive-file="reef"
         data-rive-artboard="helmet-reef"
         data-rive-state-machine="helmet-reef_scroll" 
@@ -2706,21 +2847,23 @@ fill="currentColor"/>
   setTimeout(syncHeroCorners, 900);
 })();
 </script>
-<div class="jw-blog-float" id="jw-blog-float" aria-hidden="true">
-  <svg width="78" height="78" viewBox="0 0 100 100" fill="none">
-    <polygon points="50,14 86,32 50,50 14,32" stroke="#d2ff00" stroke-width="2" fill="rgba(210,255,0,0.08)"/>
-    <polyline points="14,32 14,44 50,62 86,44 86,32" stroke="#dde1d2" stroke-width="1.8"/>
-    <polyline points="14,50 14,62 50,80 86,62 86,50" stroke="#dde1d2" stroke-width="1.8"/>
-    <line x1="50" y1="50" x2="50" y2="80" stroke="#d2ff00" stroke-width="2" stroke-dasharray="4 4"/>
-    <circle cx="50" cy="32" r="3.5" fill="#d2ff00"/>
-  </svg>
-</div>
 <script>
 (() => {
   const slab = document.getElementById('jw-blog-slab-1');
   const floater = document.getElementById('jw-blog-float');
   if (!slab || !floater) return;
   let fx = 0, fy = 0, tx = 0, ty = 0, active = false;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  function getClamped(e) {
+    const r = slab.getBoundingClientRect();
+    const hw = floater.offsetWidth / 2;
+    const hh = floater.offsetHeight / 2;
+    const pad = 12;
+    return {
+      x: clamp(e.clientX - r.left, hw + pad, Math.max(hw + pad, r.width - hw - pad)),
+      y: clamp(e.clientY - r.top, hh + pad, Math.max(hh + pad, r.height - hh - pad))
+    };
+  }
   function tick() {
     if (!active) return;
     fx += (tx - fx) * 0.16;
@@ -2731,16 +2874,18 @@ fill="currentColor"/>
   }
   slab.addEventListener('mouseenter', (e) => {
     active = true;
-    fx = tx = e.clientX;
-    fy = ty = e.clientY;
+    const p = getClamped(e);
+    fx = tx = p.x;
+    fy = ty = p.y;
     floater.style.left = fx + 'px';
     floater.style.top = fy + 'px';
     floater.classList.add('is-on');
     requestAnimationFrame(tick);
   });
   slab.addEventListener('mousemove', (e) => {
-    tx = e.clientX;
-    ty = e.clientY;
+    const p = getClamped(e);
+    tx = p.x;
+    ty = p.y;
   });
   slab.addEventListener('mouseleave', () => {
     active = false;
