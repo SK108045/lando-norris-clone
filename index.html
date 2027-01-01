@@ -1516,6 +1516,9 @@ fill="currentColor"/>
 
 
 
+  [data-horizontal-section] {
+    --jw-interest-ink: #ffffff;
+  }
   [data-horizontal-section] .horizontal-item-text {
     font-family: "Brier", sans-serif !important;
     font-size: clamp(2.4rem, 4.4vw, 4rem) !important;
@@ -1523,21 +1526,21 @@ fill="currentColor"/>
     line-height: 0.94 !important;
     letter-spacing: -0.03em !important;
     text-transform: uppercase !important;
-    color: #141913 !important;
+    color: var(--jw-interest-ink) !important;
     opacity: 1 !important;
   }
   [data-horizontal-section] .horizontal-item-text .line,
   [data-horizontal-section] .horizontal-item-text .word,
   [data-horizontal-section] .horizontal-item-text .char {
-    color: #141913 !important;
+    color: var(--jw-interest-ink) !important;
     opacity: 1 !important;
   }
   [data-horizontal-section] .jw-interests-accent,
   [data-horizontal-section] .jw-interests-accent .line,
   [data-horizontal-section] .jw-interests-accent .word,
   [data-horizontal-section] .jw-interests-accent .char {
-    color: #0e110d !important;
-    background: linear-gradient(transparent 62%, #d2ff00 62%, #d2ff00 94%, transparent 94%);
+    color: var(--jw-interest-ink) !important;
+    background: linear-gradient(transparent 68%, #d2ff00 68%, #d2ff00 94%, transparent 94%);
     padding: 0 4px;
     opacity: 1 !important;
   }
@@ -2228,6 +2231,31 @@ fill="currentColor"/>
     if (e.key === "ArrowRight") swapProject(1);
     if (e.key === "ArrowLeft") swapProject(-1);
   });
+})();
+</script>
+
+<!-- JW My Interests Scroll Color Transition (White on Dark Green -> Pure Black on White) -->
+<script>
+(function () {
+  var section = document.querySelector("[data-horizontal-section]");
+  if (!section) return;
+
+  function updateInterestInk() {
+    var r = section.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var scrollable = Math.max(1, r.height - vh);
+    var raw = (-r.top) / scrollable;
+    // Stay crisp white early while background is dark green (0 -> 0.18),
+    // smoothly fade to pure black across the dark-green -> white transition (0.18 -> 0.58)
+    var t = Math.max(0, Math.min(1, (raw - 0.18) / 0.40));
+    var c = Math.round(255 * (1 - t));
+    section.style.setProperty("--jw-interest-ink", "rgb(" + c + "," + c + "," + c + ")");
+  }
+
+  window.addEventListener("scroll", updateInterestInk, { passive: true });
+  window.addEventListener("resize", updateInterestInk, { passive: true });
+  requestAnimationFrame(updateInterestInk);
+  setTimeout(updateInterestInk, 300);
 })();
 </script>
 </body></html>
