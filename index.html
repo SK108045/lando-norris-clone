@@ -2429,16 +2429,98 @@ fill="currentColor"/>
 (() => {
   const btn = document.getElementById('jw-turntable');
   const audio = document.getElementById('jw-site-audio');
-  if (!btn || !audio) return;
-  btn.addEventListener('click', () => {
-    const playing = btn.classList.toggle('is-playing');
-    btn.setAttribute('aria-pressed', String(playing));
-    if (playing) {
-      audio.play().catch(() => {});
+  if (btn && audio) {
+    btn.addEventListener('click', () => {
+      const playing = btn.classList.toggle('is-playing');
+      btn.setAttribute('aria-pressed', String(playing));
+      if (playing) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    });
+  }
+
+  // Sync both bottom-corner hero widgets inside the shrinking WebGL hero box
+  const ttWrap = document.querySelector('.jw-turntable-wrap');
+  const magWrap = document.querySelector('.jw-mag-wrap');
+  const track = document.querySelector('[data-gl-track="head"]');
+  const target = document.querySelector('[data-sticky-hero="target"]');
+  if (!ttWrap && !magWrap) return;
+
+  function easePower1InOut(t) {
+    return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  let ticking = false;
+  function syncHeroCorners() {
+    ticking = false;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight || 1;
+    const basePadX = Math.max(20, Math.min(40, vw * 0.026));
+    const basePadY = Math.max(20, Math.min(38, vw * 0.028));
+
+    let raw = 0;
+    if (track) {
+      raw = Math.max(0, Math.min(1, -track.getBoundingClientRect().top / vh));
     } else {
-      audio.pause();
+      raw = Math.max(0, Math.min(1, window.scrollY / vh));
     }
-  });
+
+    const eased = easePower1InOut(raw);
+    const targetW = target && target.offsetWidth ? target.offsetWidth : vw * 0.62;
+    const targetH = target && target.offsetHeight ? target.offsetHeight : vh * 0.62;
+
+    const boxW = vw + (targetW - vw) * eased;
+    const boxH = vh + (targetH - vh) * eased;
+    const insetX = Math.max(0, (vw - boxW) * 0.5);
+    const insetY = Math.max(0, (vh - boxH) * 0.5);
+
+    // Shrink corner padding slightly as box gets smaller so widgets stay nicely tucked inside
+    const sizeRatio = Math.max(0.55, Math.min(1, boxW / vw));
+    const padX = basePadX * (0.65 + 0.35 * sizeRatio);
+    const padY = basePadY * (0.65 + 0.35 * sizeRatio);
+    const scale = 0.72 + 0.28 * sizeRatio;
+
+    // Fade out cleanly once the box shrinks past ~50% of the transition
+    const fadeStart = 0.48;
+    const fadeEnd = 0.76;
+    const fade = raw <= fadeStart ? 1 : raw >= fadeEnd ? 0 : 1 - (raw - fadeStart) / (fadeEnd - fadeStart);
+    const pe = fade < 0.08 ? 'none' : 'auto';
+
+    if (ttWrap) {
+      ttWrap.style.left = (insetX + padX) + 'px';
+      ttWrap.style.bottom = (insetY + padY) + 'px';
+      ttWrap.style.transformOrigin = 'bottom left';
+      ttWrap.style.transform = 'scale(' + scale.toFixed(3) + ')';
+      ttWrap.style.opacity = fade.toFixed(3);
+      ttWrap.style.pointerEvents = pe;
+    }
+    if (magWrap) {
+      magWrap.style.right = (insetX + padX) + 'px';
+      magWrap.style.bottom = (insetY + padY) + 'px';
+      magWrap.style.transformOrigin = 'bottom right';
+      magWrap.style.transform = 'scale(' + scale.toFixed(3) + ')';
+      magWrap.style.opacity = fade.toFixed(3);
+      magWrap.style.pointerEvents = pe;
+    }
+  }
+
+  function requestSync() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(syncHeroCorners);
+    }
+  }
+
+  window.addEventListener('scroll', requestSync, { passive: true });
+  window.addEventListener('resize', requestSync, { passive: true });
+  if (window.lenis && typeof window.lenis.on === 'function') {
+    window.lenis.on('scroll', requestSync);
+  }
+  syncHeroCorners();
+  setTimeout(syncHeroCorners, 250);
+  setTimeout(syncHeroCorners, 900);
 })();
 </script>
 </body></html>
