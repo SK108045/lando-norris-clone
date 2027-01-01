@@ -4155,10 +4155,10 @@ void main() {
         uniform bool uIsWireframeAnimating;
 
         void main() {
-          float scanEffect = 0.28;
+          float scanEffect = 0.1;
 
           if (uIsWireframeAnimating) {
-            scanEffect = pow(fract(-vPosition.y * 8. - uTime * 0.42), 2.) * 0.45 + 0.08;
+            scanEffect = pow(fract(-vPosition.y * 10. - uTime), 4.) * 0.1;
           } 
           // float scanEffect = 0.5 + snoise(vPosition * 10. + uTime) * 0.5;
 
