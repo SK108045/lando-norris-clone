@@ -1549,23 +1549,52 @@ fill="currentColor"/>
     background: #f4f7ec;
   }
   .jw-platter {
+    position: relative;
     width: 72px;
     height: 72px;
     border-radius: 50%;
-    background: repeating-radial-gradient(
-      circle at center,
-      #1a1e18 0px, #1a1e18 2px,
-      #111510 3px, #111510 4.6px
-    );
+    overflow: hidden;
+    background:
+      conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0) 0deg,
+        rgba(255, 255, 255, 0.16) 28deg,
+        rgba(255, 255, 255, 0) 62deg,
+        rgba(255, 255, 255, 0) 180deg,
+        rgba(255, 255, 255, 0.14) 208deg,
+        rgba(255, 255, 255, 0) 242deg,
+        rgba(255, 255, 255, 0) 360deg
+      ),
+      repeating-radial-gradient(
+        circle at center,
+        #1e231c 0px, #1e231c 2px,
+        #111510 3px, #111510 4.6px
+      );
     border: 1px solid #111510;
     display: flex;
     align-items: center;
     justify-content: center;
-    animation: jw-tt-spin 3.2s linear infinite;
+    will-change: transform;
+    animation: jw-tt-spin 2.4s linear infinite;
     animation-play-state: paused;
+  }
+  /* Subtle radial groove notch so rotation is unmistakably visible */
+  .jw-platter::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 1.5px;
+    height: 15px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, rgba(210, 255, 0, 0.55), rgba(210, 255, 0, 0));
+    border-radius: 2px;
+    pointer-events: none;
   }
   .jw-turntable.is-playing .jw-platter { animation-play-state: running; }
   .jw-platter-label {
+    position: relative;
+    z-index: 1;
     width: 24px;
     height: 24px;
     border-radius: 50%;
@@ -1574,6 +1603,18 @@ fill="currentColor"/>
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  /* Asymmetric dark label tick orbiting with the record */
+  .jw-platter-label::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: #111510;
   }
   .jw-platter-label::after {
     content: "";
@@ -1593,7 +1634,15 @@ fill="currentColor"/>
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
   }
-  .jw-turntable.is-playing .jw-tonearm { transform: rotate(15deg); }
+  .jw-turntable.is-playing .jw-tonearm {
+    transform: rotate(15deg);
+    animation: jw-arm-track 2.4s ease-in-out infinite;
+    animation-delay: 0.45s;
+  }
+  @keyframes jw-arm-track {
+    0%, 100% { transform: rotate(15deg); }
+    50% { transform: rotate(15.7deg); }
+  }
   .jw-tt-led {
     position: absolute;
     bottom: 8px;
