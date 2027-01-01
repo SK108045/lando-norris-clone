@@ -1195,7 +1195,63 @@ stroke="currentColor"/>
   </g>
 </svg></div><div class="btn-rive-w is-touch-swipe is-locked w-embed"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8.51 8.51">
 <g><path d="M7.89 7.89.63.63M.63 7.89 7.89.63" stroke="currentColor" stroke-width="0.17rem"/>
-</g></svg></div></div></div></button><div class="home-hero-touch-desc-w"><div data-home-swipe-desc="unlocked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">tap to lock</div></div><div data-home-swipe-desc="locked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">Back to scroll</div></div></div></div></div><div class="jw-hero-actions" aria-label="Quick actions"><a href="#jw-projects-grid" class="jw-hero-btn is-lime" onclick="event.preventDefault();var el=document.getElementById('jw-projects-grid');if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(el,{offset:-80});}else if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}"><span>View Work</span><span class="jw-hero-btn-ico" aria-hidden="true">↓</span></a><a href="#footer" class="jw-hero-btn is-outline" onclick="event.preventDefault();var ft=document.querySelector('footer, .footer');if(ft){if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(ft);}else{ft.scrollIntoView({behavior:'smooth'});}}"><span>Contact</span><span class="jw-hero-btn-ico" aria-hidden="true">↗</span></a></div></section><section class="s home-marquee"><div class="c is-marquee"><div class="marqee-adv-layout"><div class="marquee-adv-top-w"><div class="marquee-adv-top-layout"><div class="marquee-signature-w"><div data-wf--c-home-hero-icon--variant="ln4" class="home-hero-logo-wrap"><img src="/assets/img/67cecea4e9d311047dcb51e5_ln4-hw-signature2.svg" loading="eager" data-hero-anim="img" alt="John Wakaba signature" class="image is-home-marquee-sig-img w-variant-88b83061-c887-c094-eb94-cbb8cabca5e0 is-1"/><img src="/assets/img/67f517cdc5bb460c3c3b8e5b_ln4-LN-logo-svg.svg" loading="eager" data-hero-anim="img" alt="" class="image is-home-marquee-sig-img w-variant-88b83061-c887-c094-eb94-cbb8cabca5e0 is-ln4-logo"/></div></div><div class="eyebrow-w"><div split-text="chars" data-hero-anim="msg" class="text-eyebrow">Message from John</div></div></div></div><div class="marquee-gl-target-w"><div data-sticky-hero="target" class="marquee-gl-target"><div class="marquee-gl-rive-target"><div class="marquee-gl-rive-w w-embed"><canvas data-rive-object
+</g></svg></div></div></div></button><div class="home-hero-touch-desc-w"><div data-home-swipe-desc="unlocked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">tap to lock</div></div><div data-home-swipe-desc="locked" class="touch-desc-inner"><div class="text-eyebrow touch-desc">Back to scroll</div></div></div></div></div><div class="jw-concepts-stack" aria-label="Hero CTA concept showcase">
+
+  <!-- 1. Spinning Circular Stamp -->
+  <div class="jw-c-slot">
+    <span class="jw-c-num">01</span>
+    <a href="#jw-projects-grid" class="jw-c1-stamp" aria-label="View Work" onclick="event.preventDefault();var el=document.getElementById('jw-projects-grid');if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(el,{offset:-80});}else if(el){el.scrollIntoView({behavior:'smooth'});}">
+      <svg class="jw-c1-ring" viewBox="0 0 120 120" width="96" height="96" aria-hidden="true">
+        <defs>
+          <path id="jwStampCircle" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"/>
+        </defs>
+        <text fill="#111510" font-family="'Mona Sans Variable', sans-serif" font-size="9.5" font-weight="700" letter-spacing="2.6">
+          <textPath href="#jwStampCircle" startOffset="0%">WORK • CONTACT • WORK • CONTACT •</textPath>
+        </text>
+      </svg>
+      <span class="jw-c1-core" aria-hidden="true">↓</span>
+    </a>
+  </div>
+
+  <!-- 2. Magnetic Lime Dot -->
+  <div class="jw-c-slot">
+    <span class="jw-c-num">02</span>
+    <a href="#jw-projects-grid" class="jw-c2-dot" id="jw-c2-dot" aria-label="View Work" onclick="event.preventDefault();var el=document.getElementById('jw-projects-grid');if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(el,{offset:-80});}else if(el){el.scrollIntoView({behavior:'smooth'});}">
+      <span class="jw-c2-arrow" aria-hidden="true">↓</span>
+      <span class="jw-c2-label">Work</span>
+    </a>
+  </div>
+
+  <!-- 3. Bare Oversized Typography -->
+  <div class="jw-c-slot">
+    <span class="jw-c-num">03</span>
+    <div class="jw-c3-type">
+      <a href="#jw-projects-grid" class="jw-c3-link" onclick="event.preventDefault();var el=document.getElementById('jw-projects-grid');if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(el,{offset:-80});}else if(el){el.scrollIntoView({behavior:'smooth'});}">WORK <span class="jw-c3-arr">↓</span></a>
+      <a href="#footer" class="jw-c3-link" onclick="event.preventDefault();var ft=document.querySelector('footer, .footer');if(ft){if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(ft);}else{ft.scrollIntoView({behavior:'smooth'});}}">CONTACT <span class="jw-c3-arr">↗</span></a>
+    </div>
+  </div>
+
+  <!-- 4. Mirror Line-Art Dial -->
+  <div class="jw-c-slot">
+    <span class="jw-c-num">04</span>
+    <div class="jw-c4-dial">
+      <svg class="jw-c4-svg" viewBox="0 0 80 80" width="76" height="76" fill="none" aria-hidden="true">
+        <circle cx="40" cy="40" r="36" stroke="#111510" stroke-width="1.2" stroke-opacity="0.35"/>
+        <circle cx="40" cy="40" r="22" stroke="#111510" stroke-width="1.2" stroke-opacity="0.22" stroke-dasharray="3 4"/>
+        <line x1="40" y1="0" x2="40" y2="14" stroke="#111510" stroke-width="1.3"/>
+        <line x1="40" y1="66" x2="40" y2="80" stroke="#111510" stroke-width="1.3"/>
+        <line x1="0" y1="40" x2="14" y2="40" stroke="#111510" stroke-width="1.3"/>
+        <line x1="66" y1="40" x2="80" y2="40" stroke="#111510" stroke-width="1.3"/>
+        <circle cx="40" cy="40" r="3.5" fill="#D2FF00" stroke="#111510" stroke-width="1.2"/>
+      </svg>
+      <div class="jw-c4-menu">
+        <a href="#jw-projects-grid" onclick="event.preventDefault();var el=document.getElementById('jw-projects-grid');if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(el,{offset:-80});}else if(el){el.scrollIntoView({behavior:'smooth'});}">WORK ↓</a>
+        <a href="#footer" onclick="event.preventDefault();var ft=document.querySelector('footer, .footer');if(ft){if(window.lenis&&window.lenis.scrollTo){window.lenis.scrollTo(ft);}else{ft.scrollIntoView({behavior:'smooth'});}}">MAIL ↗</a>
+      </div>
+    </div>
+  </div>
+
+</div></section><section class="s home-marquee"><div class="c is-marquee"><div class="marqee-adv-layout"><div class="marquee-adv-top-w"><div class="marquee-adv-top-layout"><div class="marquee-signature-w"><div data-wf--c-home-hero-icon--variant="ln4" class="home-hero-logo-wrap"><img src="/assets/img/67cecea4e9d311047dcb51e5_ln4-hw-signature2.svg" loading="eager" data-hero-anim="img" alt="John Wakaba signature" class="image is-home-marquee-sig-img w-variant-88b83061-c887-c094-eb94-cbb8cabca5e0 is-1"/><img src="/assets/img/67f517cdc5bb460c3c3b8e5b_ln4-LN-logo-svg.svg" loading="eager" data-hero-anim="img" alt="" class="image is-home-marquee-sig-img w-variant-88b83061-c887-c094-eb94-cbb8cabca5e0 is-ln4-logo"/></div></div><div class="eyebrow-w"><div split-text="chars" data-hero-anim="msg" class="text-eyebrow">Message from John</div></div></div></div><div class="marquee-gl-target-w"><div data-sticky-hero="target" class="marquee-gl-target"><div class="marquee-gl-rive-target"><div class="marquee-gl-rive-w w-embed"><canvas data-rive-object
         data-rive-file="signature"
         data-rive-artboard="signature"
         data-rive-state-machine="signature_scroll" 
@@ -1546,90 +1602,229 @@ fill="currentColor"/>
   }
 
 
-  /* Bottom-right hero quick action pills matching site GITHUB + menu button design */
-  .jw-hero-actions {
+  /* 4 Minimal Designer Hero Concepts Showcase */
+  .jw-concepts-stack {
     position: absolute;
-    right: clamp(16px, 2.2vw, 32px);
-    bottom: clamp(18px, 2.6vw, 32px);
+    right: clamp(18px, 3vw, 44px);
+    top: 50%;
+    transform: translateY(-48%);
     z-index: 25;
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 26px;
   }
-  .jw-hero-btn {
+  .jw-c-slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .jw-c-num {
+    font-family: "Mona Sans Variable", sans-serif;
+    font-variation-settings: "wght" 700, "wdth" 93;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: rgba(17, 21, 16, 0.35);
+    user-select: none;
+  }
+
+  /* 01: Spinning Circular Stamp */
+  .jw-c1-stamp {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: 44px;
-    padding: 0 18px;
-    border-radius: 6px;
+    width: 96px;
+    height: 96px;
     text-decoration: none;
+    cursor: pointer;
+  }
+  .jw-c1-ring {
+    animation: jwStampSpin 14s linear infinite;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .jw-c1-stamp:hover .jw-c1-ring {
+    animation-play-state: paused;
+    transform: scale(1.06);
+  }
+  .jw-c1-core {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Mona Sans Variable", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #111510;
+    background: transparent;
+    border: 1.2px solid rgba(17, 21, 16, 0.25);
+    transition: background-color 0.28s ease, border-color 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .jw-c1-stamp:hover .jw-c1-core {
+    background: #d2ff00;
+    border-color: #111510;
+    transform: translateY(2px) scale(1.08);
+  }
+  @keyframes jwStampSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* 02: Magnetic Lime Dot */
+  .jw-c2-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    width: 68px;
+    height: 68px;
+    border-radius: 999px;
+    background: #d2ff00;
+    color: #111510;
+    text-decoration: none;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(17, 21, 16, 0.12);
+    transition:
+      width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      gap 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.28s ease,
+      color 0.28s ease,
+      transform 0.18s ease-out;
+  }
+  .jw-c2-arrow {
+    font-family: "Mona Sans Variable", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .jw-c2-label {
+    font-family: "Brier", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    max-width: 0;
+    opacity: 0;
+    white-space: nowrap;
+    transition: max-width 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+  }
+  .jw-c2-dot:hover {
+    width: 146px;
+    gap: 9px;
+    background: #111510;
+    color: #d2ff00;
+  }
+  .jw-c2-dot:hover .jw-c2-label {
+    max-width: 80px;
+    opacity: 1;
+  }
+
+  /* 03: Bare Oversized Typography */
+  .jw-c3-type {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .jw-c3-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "Brier", sans-serif;
+    font-size: clamp(1.85rem, 2.7vw, 2.55rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: #111510;
+    text-decoration: none;
+    padding: 2px 0;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .jw-c3-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 7px;
+    background: #d2ff00;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .jw-c3-link:hover {
+    transform: translateX(-6px);
+  }
+  .jw-c3-link:hover::after {
+    transform: scaleX(1);
+  }
+  .jw-c3-arr {
+    font-family: "Mona Sans Variable", sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .jw-c3-link:hover .jw-c3-arr {
+    transform: translate(3px, 1px);
+  }
+
+  /* 04: Mirror Line-Art Dial */
+  .jw-c4-dial {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .jw-c4-svg {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .jw-c4-dial:hover .jw-c4-svg {
+    transform: rotate(90deg);
+  }
+  .jw-c4-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+  }
+  .jw-c4-dial:hover .jw-c4-menu {
+    max-width: 90px;
+    opacity: 1;
+  }
+  .jw-c4-menu a {
     font-family: "Mona Sans Variable", sans-serif;
     font-variation-settings: "wght" 780, "wdth" 93;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+    color: #111510;
+    text-decoration: none;
     white-space: nowrap;
-    cursor: pointer;
-    transition:
-      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.24s ease,
-      color 0.24s ease,
-      border-color 0.24s ease,
-      box-shadow 0.24s ease;
   }
-  .jw-hero-btn.is-lime {
-    background: var(--color--lime, #d2ff00);
-    color: #111510;
-    border: 1.5px solid var(--color--lime, #d2ff00);
-    box-shadow: 0 8px 24px rgba(17, 21, 16, 0.08);
+  .jw-c4-menu a:hover {
+    text-decoration: underline;
+    text-decoration-color: #d2ff00;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
   }
-  .jw-hero-btn.is-lime:hover {
-    transform: translateY(-2px);
-    background: #111510;
-    color: var(--color--lime, #d2ff00);
-    border-color: #111510;
-    box-shadow: 0 12px 28px rgba(17, 21, 16, 0.22);
-  }
-  .jw-hero-btn.is-outline {
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    color: #111510;
-    border: 1.5px solid rgba(17, 21, 16, 0.32);
-  }
-  .jw-hero-btn.is-outline:hover {
-    transform: translateY(-2px);
-    background: #111510;
-    color: var(--color--lime, #d2ff00);
-    border-color: #111510;
-    box-shadow: 0 12px 28px rgba(17, 21, 16, 0.18);
-  }
-  .jw-hero-btn-ico {
-    display: inline-block;
-    font-size: 0.92rem;
-    line-height: 1;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .jw-hero-btn.is-lime:hover .jw-hero-btn-ico {
-    transform: translateY(2px);
-  }
-  .jw-hero-btn.is-outline:hover .jw-hero-btn-ico {
-    transform: translate(2px, -2px);
-  }
+
   @media (max-width: 767px) {
-    .jw-hero-actions {
-      right: auto;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: 72px;
-      gap: 8px;
-    }
-    .jw-hero-btn {
-      height: 38px;
-      padding: 0 14px;
-      font-size: 0.7rem;
+    .jw-concepts-stack {
+      display: none;
     }
   }
 
@@ -2347,6 +2542,28 @@ fill="currentColor"/>
   window.addEventListener("resize", updateInterestInk, { passive: true });
   requestAnimationFrame(updateInterestInk);
   setTimeout(updateInterestInk, 300);
+})();
+</script>
+
+<!-- JW Magnetic Pull for Concept 02 Lime Dot -->
+<script>
+(function () {
+  var dot = document.getElementById("jw-c2-dot");
+  if (!dot) return;
+  document.addEventListener("mousemove", function (e) {
+    var r = dot.getBoundingClientRect();
+    var cx = r.left + r.width / 2;
+    var cy = r.top + r.height / 2;
+    var dx = e.clientX - cx;
+    var dy = e.clientY - cy;
+    var dist = Math.hypot(dx, dy);
+    if (dist < 140) {
+      var pull = (1 - dist / 140) * 0.32;
+      dot.style.transform = "translate(" + (dx * pull).toFixed(1) + "px, " + (dy * pull).toFixed(1) + "px)";
+    } else {
+      dot.style.transform = "";
+    }
+  });
 })();
 </script>
 </body></html>
