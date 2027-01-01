@@ -23,6 +23,7 @@ export default defineConfig({
         resolve(__dirname, 'legal/privacy-policy.html'),
         resolve(__dirname, 'legal/terms-conditions.html'),
         resolve(__dirname, 'blog/infrastructure-as-code.html'),
+        resolve(__dirname, 'blog/why-fit-matters-more-than-the-brand.html'),
       ],
     },
   },

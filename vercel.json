@@ -11,6 +11,7 @@
     { "source": "/calendar", "destination": "/calendar.html" },
     { "source": "/legal/privacy-policy", "destination": "/legal/privacy-policy.html" },
     { "source": "/legal/terms-conditions", "destination": "/legal/terms-conditions.html" },
-    { "source": "/blog/infrastructure-as-code", "destination": "/blog/infrastructure-as-code.html" }
+    { "source": "/blog/infrastructure-as-code", "destination": "/blog/infrastructure-as-code.html" },
+    { "source": "/blog/why-fit-matters-more-than-the-brand", "destination": "/blog/why-fit-matters-more-than-the-brand.html" }
   ]
 }
