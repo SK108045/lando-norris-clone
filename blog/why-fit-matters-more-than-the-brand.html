@@ -90,49 +90,46 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
 }
 
 /* Fit 10-letter "FIT MATTERS" cleanly inside the viewport (original was sized for 8-letter "OFFTRACK") */
-.text-on-t-hero-heading.is-off-t {
-  font-size: clamp(3.2rem, 11.4vw, 14rem) !important;
-  line-height: 0.9 !important;
-  letter-spacing: -0.02em !important;
-  white-space: nowrap !important;
-  text-align: center !important;
-}
-.text-on-t-hero-heading.is-off-t .text-on-t-hero-heading-mona.margin {
-  margin-right: 0.16em !important;
-}
+
+
 
 </style>
+
+
 <style>
-/* Hide first huge hero image so page starts clean and scrolls straight into the second image */
-.off-t-hero-img-slot {
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-</style>
-<style>
-/* Push hero scroll images cleanly BELOW "FIT MATTERS" so zero text is ever blocked,
-   and keep "FIT" + "MATTERS" locked to the exact same size/baseline. */
+/* Restore big bold editorial scale for "FIT MATTERS" without clipping F or S */
 .text-on-t-hero-heading.is-off-t {
   position: relative !important;
   z-index: 20 !important;
-  font-size: clamp(3rem, 10.6vw, 12.8rem) !important;
-  line-height: 0.92 !important;
+  font-size: clamp(3.6rem, 13.4vw, 17.5rem) !important;
+  line-height: 0.886 !important;
+  letter-spacing: -0.02em !important;
+  white-space: nowrap !important;
 }
 .text-on-t-hero-heading.is-off-t .text-on-t-hero-heading-mona.margin {
-  font-size: inherit !important;
-  line-height: inherit !important;
-  vertical-align: baseline !important;
-  margin-right: 0.16em !important;
+  font-size: 1.04em !important;
+  line-height: 0.886 !important;
+  margin-right: 0.14em !important;
 }
-.c.is-off-t-hero-scroll-media {
-  position: relative !important;
-  z-index: 1 !important;
-  margin-top: clamp(90px, 11vw, 170px) !important;
-}
+/* Root cause fix: original CSS had inset: -12rem auto auto 0% which dragged the image up over the headline.
+   Push .off-t-hero-img-w cleanly downward to top: 2.5rem so it starts below "FIT MATTERS". */
 .off-t-hero-img-slot {
-  opacity: 0 !important;
-  pointer-events: none !important;
-  margin-top: clamp(90px, 11vw, 170px) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  margin-top: 0 !important;
+}
+.off-t-hero-img-w {
+  top: 2.5rem !important;
+  inset: 2.5rem auto auto 0% !important;
+}
+@media (max-width: 767px) {
+  .text-on-t-hero-heading.is-off-t {
+    font-size: 5.4rem !important;
+  }
+  .off-t-hero-img-w {
+    top: 1.5rem !important;
+    inset: 1.5rem auto auto 0% !important;
+  }
 }
 </style>
 </head><body data-edit="true"><div class="css-main"><div class="css-root w-embed"><style>
