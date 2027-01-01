@@ -10,6 +10,7 @@
     { "source": "/partnerships", "destination": "/partnerships.html" },
     { "source": "/calendar", "destination": "/calendar.html" },
     { "source": "/legal/privacy-policy", "destination": "/legal/privacy-policy.html" },
-    { "source": "/legal/terms-conditions", "destination": "/legal/terms-conditions.html" }
+    { "source": "/legal/terms-conditions", "destination": "/legal/terms-conditions.html" },
+    { "source": "/blog/infrastructure-as-code", "destination": "/blog/infrastructure-as-code.html" }
   ]
 }

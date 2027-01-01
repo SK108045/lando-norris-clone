@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5" />
+  <title>Infrastructure as Code: Treating Servers Like Software | John Wakaba</title>
+  <meta name="description" content="Why manual SSH edits always break in production, and how treating servers like version-controlled software makes deployments boring and repeatable." />
+  <link rel="shortcut icon" href="https://cdn.prod.website-files.com/67b5a02dc5d338960b17a7e9/67b5a0969616f526f020ec0e_ln-favicon.png" type="image/x-icon" />
+  <link rel="preload" href="/assets/fonts/67bc6274c5b4108b123aa4d5_MonaSans-VariableFont_wdth_wght.woff2" as="font" type="font/woff2" crossorigin />
+  <link href="/assets/css/lando-offbrand.shared.043b62fef.css" rel="stylesheet" type="text/css" />
+  <style>
+    :root {
+      --jw-bg: #111311;
+      --jw-surface: #171a16;
+      --jw-border: rgba(221, 225, 210, 0.14);
+      --jw-ink: #dde1d2;
+      --jw-muted: #9aa293;
+      --jw-lime: #d2ff00;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--jw-bg);
+      color: var(--jw-ink);
+      font-family: "Mona Sans Variable", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+    .jw-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px clamp(20px, 4vw, 56px);
+      background: rgba(17, 19, 17, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--jw-border);
+    }
+    .jw-brand {
+      font-family: "Brier", "Mona Sans Variable", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--jw-ink);
+      text-decoration: none;
+    }
+    .jw-brand span { color: var(--jw-lime); }
+    .jw-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--jw-border);
+      color: var(--jw-ink);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .jw-back:hover {
+      border-color: var(--jw-lime);
+      background: var(--jw-lime);
+      color: #111510;
+    }
+    .jw-article {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: clamp(48px, 8vw, 96px) clamp(20px, 4vw, 32px) 120px;
+    }
+    .jw-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--jw-lime);
+      margin-bottom: 18px;
+    }
+    .jw-eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--jw-lime);
+    }
+    .jw-title {
+      font-family: "Brier", "Mona Sans Variable", sans-serif;
+      font-size: clamp(2.15rem, 5.2vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin: 0 0 22px;
+    }
+    .jw-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--jw-muted);
+      padding-bottom: 32px;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--jw-border);
+    }
+    .jw-lead {
+      font-size: clamp(1.08rem, 1.8vw, 1.24rem);
+      line-height: 1.6;
+      color: #eef1e7;
+      margin: 0 0 36px;
+    }
+    .jw-article h2 {
+      font-family: "Brier", "Mona Sans Variable", sans-serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin: 48px 0 14px;
+    }
+    .jw-article p {
+      font-size: 1.02rem;
+      line-height: 1.72;
+      color: var(--jw-ink);
+      margin: 0 0 20px;
+    }
+    .jw-article ul {
+      margin: 0 0 24px;
+      padding-left: 20px;
+    }
+    .jw-article li {
+      font-size: 1rem;
+      line-height: 1.68;
+      color: var(--jw-ink);
+      margin-bottom: 10px;
+    }
+    .jw-article li strong { color: #ffffff; }
+    .jw-code {
+      background: var(--jw-surface);
+      border: 1px solid var(--jw-border);
+      border-left: 3px solid var(--jw-lime);
+      border-radius: 8px;
+      padding: 18px 20px;
+      overflow-x: auto;
+      margin: 24px 0 28px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #e8ecde;
+    }
+    .jw-callout {
+      background: var(--jw-surface);
+      border: 1px solid var(--jw-border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin: 34px 0;
+    }
+    .jw-callout-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--jw-lime);
+      margin-bottom: 8px;
+    }
+    .jw-callout p { margin: 0; font-size: 0.98rem; color: #eef1e7; }
+    .jw-foot {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--jw-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .jw-foot-note {
+      font-size: 0.82rem;
+      color: var(--jw-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="jw-nav">
+    <a href="/" class="jw-brand">John <span>Wakaba</span></a>
+    <a href="/#jw-blogs" class="jw-back">← All Writing</a>
+  </header>
+
+  <main class="jw-article">
+    <div class="jw-eyebrow">Engineering Notes · 01</div>
+    <h1 class="jw-title">Infrastructure as Code: Treating Servers Like Software</h1>
+    <div class="jw-meta">
+      <span>By John Wakaba</span>
+      <span>DevOps &amp; Systems</span>
+      <span>5 min read</span>
+    </div>
+
+    <p class="jw-lead">Every engineer eventually meets the same cursed box: a production VPS nobody dares restart because three Nginx flags, a cron job, and a mystery environment variable were edited over SSH at 2 a.m. months ago. Infrastructure as Code (IaC) exists to kill that fear.</p>
+
+    <h2>Why Manual Servers Drift</h2>
+    <p>When you configure servers by hand, the real state of your system lives in scattered shell histories and memory—not in your repo. Two weeks after launch, staging no longer matches production. Six months later, rebuilding the server from scratch is a weekend-long guessing game.</p>
+    <ul>
+      <li><strong>No diff:</strong> You cannot review an SSH command in a pull request before it touches production.</li>
+      <li><strong>No rollback:</strong> Undoing a bad config tweak means remembering what was there before.</li>
+      <li><strong>No repeatability:</strong> Spinning up a second environment means redoing every step manually—and missing at least one.</li>
+    </ul>
+
+    <h2>Declarative Over Imperative</h2>
+    <p>Imperative scripts list <em>steps</em> (“install Nginx, copy file, restart service”). If a step runs twice or fails halfway through, you can end up in a broken state. Declarative IaC describes the <em>end state</em> you want—and lets the tool figure out what needs to change to match it.</p>
+
+    <pre class="jw-code"><code># Describe the desired state once, review it in git, apply anywhere.
+resource "digitalocean_droplet" "api" {
+  name   = "prod-api-01"
+  region = "fra1"
+  size   = "s-2vcpu-4gb"
+  image  = "ubuntu-24-04-x64"
+}</code></pre>
+
+    <div class="jw-callout">
+      <div class="jw-callout-label">Core Principle</div>
+      <p>Servers should be cattle, not pets. If a box breaks, you should be able to destroy it, run one command, and have an identical replacement live in minutes.</p>
+    </div>
+
+    <h2>The Practical Stack I Reach For</h2>
+    <p>You do not need an enterprise Kubernetes cluster to treat infrastructure like code. Start with the smallest layer that removes manual guesswork:</p>
+    <ul>
+      <li><strong>Docker Compose</strong> for keeping app processes, databases, and reverse proxies reproducible from a single file.</li>
+      <li><strong>Ansible</strong> for idempotent server setup—SSH keys, firewall rules, users, and packages without babysitting installs.</li>
+      <li><strong>Terraform / OpenTofu</strong> when provisioning cloud VPS nodes, DNS records, firewalls, and storage buckets directly from git.</li>
+      <li><strong>GitHub Actions</strong> to lint, validate, and apply changes automatically on merge—so production always matches <code>main</code>.</li>
+    </ul>
+
+    <h2>Idempotency Is the Real Superpower</h2>
+    <p>Running your infrastructure definition once should build the system. Running it a second time with no code changes should do nothing. That single guarantee lets you test safely, catch drift early, and recover fast when something goes sideways.</p>
+
+    <p>The payoff isn't just cleaner tooling—it's calm. Once your servers are versioned right next to your code, infrastructure stops being a fragile black box and becomes just another part of the repo you can read, review, and ship with confidence.</p>
+
+    <footer class="jw-foot">
+      <span class="jw-foot-note">Written by John Wakaba · Nairobi, KE</span>
+      <a href="/#jw-blogs" class="jw-back">← Back to Portfolio</a>
+    </footer>
+  </main>
+</body>
+</html>

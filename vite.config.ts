@@ -22,6 +22,7 @@ export default defineConfig({
         resolve(__dirname, 'calendar.html'),
         resolve(__dirname, 'legal/privacy-policy.html'),
         resolve(__dirname, 'legal/terms-conditions.html'),
+        resolve(__dirname, 'blog/infrastructure-as-code.html'),
       ],
     },
   },
