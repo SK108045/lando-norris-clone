@@ -60,8 +60,16 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
 }
 </style>
 <style>
-  /* Center the 2 remaining Row 2 boxes under the 4-column desktop grid */
+  /* Center the 2 remaining Row 2 boxes under the 4-column desktop grid
+     and lock vertical alignment so GSAP column parallax (ZZ) never overlaps Row 2 into Row 1 */
+  #jw-projects-grid .helmet-grid-item-w {
+    transform: none !important;
+  }
   @media (min-width: 992px) {
+    #jw-projects-grid [data-helmet-grid] {
+      row-gap: clamp(28px, 3vw, 48px) !important;
+      align-items: start;
+    }
     #jw-projects-grid [data-helmet-grid] > .w-dyn-item:nth-child(5) {
       grid-column: 2 / 3;
     }
