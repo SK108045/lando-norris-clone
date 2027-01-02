@@ -77,13 +77,13 @@ _iub.csConfiguration = {"lang":"en","preferenceCookie":{"expireAfter":180},"site
 
   /* Tone down Featured Repositories main photo so the headline & lime CTA stay focal */
   .exe-cta-img-w.is-1 img {
-    filter: grayscale(100%) contrast(0.92) brightness(1.05);
-    opacity: 0.72;
+    filter: saturate(0.75) brightness(0.86) contrast(0.96);
+    opacity: 0.8;
     transition: filter 0.45s ease, opacity 0.45s ease;
   }
   .exe-cta-img-w.is-1:hover img {
-    filter: grayscale(35%) contrast(1) brightness(1);
-    opacity: 0.94;
+    filter: saturate(1) brightness(1) contrast(1);
+    opacity: 1;
   }
 
   /* Kinetic full-bleed Blog stage (zero-slop editorial design) */
